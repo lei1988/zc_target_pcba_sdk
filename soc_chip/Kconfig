@@ -1,0 +1,11 @@
+
+SOC_CHIP_DIR := $(ZC_DIR)/soc_chip
+
+menu "Soc Chip Select"
+    osource "$(SOC_CHIP_DIR)/arch/Kconfig"
+    
+
+    osource "$(SOC_CHIP_DIR)/Allwinner/Kconfig"
+    osource "$(SOC_CHIP_DIR)/st/Kconfig"
+
+endmenu

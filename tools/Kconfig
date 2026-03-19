@@ -1,0 +1,80 @@
+
+menu "Develop tools select"
+
+  choice
+    prompt "Build Toools Select"
+    default TOOLCHAIN_NONE
+
+    config TOOLCHAIN_NONE
+      bool "None"
+      help
+        "No selected tool chain tools"
+
+    menuconfig TOOLCHAIN_KEIL
+      bool "Use Keil MDK-ARM Toolchain"
+      help
+        "Select this option to use Keil MDK-ARM toolchain for building the project."
+
+      if TOOLCHAIN_KEIL
+        config TOOLCHAIN_KEIL_PATH
+          string "Keil MDK-ARM Installation Path"
+          default "/path/to/keil"
+          help
+            "Specify the installation path of Keil MDK-ARM toolchain."
+
+        config TOOLCHAIN_KEIL_VERSION
+            string "Keil MDK-ARM Version"
+            default "5.34"
+            help
+              "Specify the version of Keil MDK-ARM toolchain."
+      endif
+
+    menuconfig TOOLCHAIN_IAR
+      bool "Use Iar Embedded Workbench Toolchain"
+      help
+        "Select this option to use Iar Embedded Workbench toolchain for building the project."
+
+      if TOOLCHAIN_IAR
+          config TOOLCHAIN_IAR_PATH
+              string "Iar Embedded Workbench Installation Path"
+              default "/path/to/iar"
+              help
+                "Specify the installation path of Iar Embedded Workbench toolchain."
+
+          config TOOLCHAIN_IAR_VERSION
+              string "Iar Embedded Workbench Version"
+              default "8.10"
+              help
+                "Specify the version of Iar Embedded Workbench toolchain."
+      endif
+
+    menuconfig TOOLCHAIN_GCC
+      bool "Use GCC Toolchain"
+      help
+        "Select this option to use GCC toolchain for building the project."
+
+      if TOOLCHAIN_GCC
+          config TOOLCHAIN_GCC_PATH
+              string "GCC Toolchain Installation Path"
+              default "/usr/bin"
+              help
+                "Specify the installation path of GCC toolchain."
+
+          config TOOLCHAIN_GCC_TOOLS
+              string "GCC Toolchain"
+              default "arm-none-eabi-"
+              help
+                "Specify the prefix for GCC toolchain binaries."
+      endif
+  endchoice
+
+endmenu
+
+
+
+
+
+
+
+
+

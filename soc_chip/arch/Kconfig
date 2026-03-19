@@ -1,0 +1,180 @@
+ARCH_CHIP_DIR := $(SOC_CHIP_DIR)/arch
+
+menu "Chip Arch Config"
+
+  choice
+    prompt "Chip Arch Select"
+    default ARCH_NONE
+
+    config ARCH_NONE
+      bool "Arch None"
+      help
+        "Default Arch Select"
+    
+    # ARM ARCH 选项
+    menuconfig ARCH_ARM
+      bool "Enable ARM Arch Select"
+      help
+        "Select this for ARM architecture based chips."
+      
+      if ARCH_ARM
+        choice
+            prompt "Arm Arch Select"
+            default ARCH_ARMnn_NONE
+          
+            config ARCH_ARM_NONE
+                bool "None"
+                help
+                  "No ARM core selected."
+
+            config ARCH_CORTEX_M0
+                bool "Cortex-M0"
+                help
+                  "Select this for ARMv6-M architecture based chips (Cortex-M0)."
+
+            config ARCH_CORTEX_M0PLUS
+                bool "Cortex-M0+"
+                help
+                  "Select this for ARMv6-M architecture based chips (Cortex-M0+)."
+
+            config ARCH_CORTEX_M1
+                bool "Cortex-M1"
+                help
+                  "Select this for ARMv6-M architecture based chips (Cortex-M1)."
+
+            config ARCH_CORTEX_M3
+                bool "Cortex-M3"
+                help
+                  "Select this for ARMv7-M architecture based chips (Cortex-M3)."
+
+            config ARCH_CORTEX_M4
+                bool "Cortex-M4"
+                help
+                  "Select this for ARMv7-M architecture based chips (Cortex-M4)."
+            
+            config ARCH_CORTEX_M4F
+                bool "Cortex-M4F"
+                help
+                  "Select this for ARMv7-M architecture based chips with FPU (Cortex-M4F)."
+
+            config ARCH_CORTEX_M7
+                bool "Cortex-M7"
+                help
+                  "Select this for ARMv7-M architecture based chips (Cortex-M7)."
+
+            config ARCH_CORTEX_M23
+                bool "Cortex-M23"
+                help
+                  "Select this for ARMv8-M architecture based chips (Cortex-M23)."
+
+            config ARCH_CORTEX_M33
+                bool "Cortex-M33"
+                help
+                  "Select this for ARMv8-M architecture based chips (Cortex-M33)."
+
+            config ARCH_CORTEX_A7
+                bool "Cortex-A7"
+                help
+                  "Select this for ARMv7-A architecture based chips (Cortex-A7)."
+
+            config ARCH_CORTEX_A9
+                bool "Cortex-A9"
+                help
+                  "Select this for ARMv7-A architecture based chips (Cortex-A9)."
+
+            config ARCH_CORTEX_A53
+                bool "Cortex-A53"
+                help
+                  "Select this for ARMv8-A architecture based chips (Cortex-A53)."
+
+            config ARCH_CORTEX_A72
+                bool "Cortex-A72"
+                help
+                  "Select this for ARMv8-A architecture based chips (Cortex-A72)."  
+        endchoice
+      endif
+
+    menuconfig ARCH_MIPS
+        bool "MIPS"
+        help
+          "Select this for MIPS architecture based chips."
+
+        if ARCH_MIPS
+            choice
+              prompt "MIPS Arch Select"
+              default ARCH_MIPS_NONE
+
+              config ARCH_MIPS_NONE
+                  bool "None"
+                  help
+                    "No MIPS architecture selected."
+
+              config ARCH_MIPS32
+                    bool "MIPS32"
+                    help
+                      "Select this for MIPS32 architecture based chips."
+
+                config ARCH_MIPS64
+                    bool "MIPS64"
+                    help
+                      "Select this for MIPS64 architecture based chips."
+            endchoice
+        endif # ARCH_MIPS
+    
+    menuconfig ARCH_RISCV
+        bool "RISC-V"
+        help
+          "Select this for RISC-V architecture based chips."
+        
+        if ARCH_RISCV
+          choice
+              prompt "Risc-v Arch Select"
+              default ARCH_RISCV_NONE
+
+              config ARCH_RISCV_NONE
+                  bool "None"
+                  help
+                    "No RISC-V architecture selected."
+
+              config ARCH_RISCV32
+                  bool "RISC-V 32"
+                  help
+                    "Select this for RISC-V 32 architecture based chips."
+
+              config ARCH_RISCV64
+                  bool "RISC-V 64"
+                  help
+                    "Select this for RISC-V 64 architecture based chips."
+          endchoice
+        endif # ARCH_RISCV
+        
+    menuconfig ARCH_PIC
+        bool "PIC"
+        help
+          "Select this for PIC architecture based chips."
+
+        if ARCH_PIC
+          choice
+              prompt "Pic Arch Select"
+              default ARCH_PIC32MX
+
+              config ARCH_PIC32MX
+                  bool "PIC32MX"
+                  help
+                    "Select this for PIC32MX architecture based chips."
+
+              config ARCH_PIC32MK
+                  bool "PIC32MK"
+                  help
+                    "Select this for PIC32MK architecture based chips."
+          endchoice
+        endif # ARCH_PIC
+
+  endchoice
+
+  #osource "$(ARCH_CHIP_DIR)/arm/Kconfig"
+  #osource "$(ARCH_CHIP_DIR)/riscv/Kconfig"
+  #osource "$(ARCH_CHIP_DIR)/mips/Kconfig"
+  #osource "$(ARCH_CHIP_DIR)/pic/Kconfig"
+
+endmenu

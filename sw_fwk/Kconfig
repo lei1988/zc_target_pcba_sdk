@@ -1,0 +1,52 @@
+# 简要说明
+# 这个配置文件提供了一个菜单来选择软件框架
+
+menu "Software Framework Select"
+    menu "Framework for Android"
+        menuconfig ANDROID_FRAMEWORK
+            bool "Android Framework"
+            default n
+            help
+              Select "this option to use the Android software framework".
+    endmenu
+
+    menu "Framework for Linux"
+        menuconfig LINUX_FRAMEWORK
+            bool "Linux Framework"
+            default n
+            help
+              Select "this option to use the Linux software framework".
+    endmenu
+
+    menu "Framework for FreeRTOS"
+        menuconfig FREERTOS_FRAMEWORK
+            bool "FreeRTOS Framework"
+            default n
+            help
+              Select "this option to use the FreeRTOS software framework".
+    endmenu
+
+    menu "Framework for ZC-PcbaSystem"
+        menuconfig RTTHREAD_FRAMEWORK
+            bool "ZC-PcbaSystem Framework"
+            default n  
+            help
+              Select "this option to use the ZC-PcbaSystem software framework".
+    endmenu
+
+    menu "Framework for UCOS"
+        menuconfig UCOS_FRAMEWORK
+            bool "UCOS Framework"
+            default n
+            help
+              Select "this option to use the UCOS software framework".
+    endmenu
+
+    menu "Framework for Not OS"
+        menuconfig NOOS_FRAMEWORK
+            bool "No OS Framework"
+            default n
+            help
+              Select "this option to use the No OS software framework".
+    endmenu
+endmenu

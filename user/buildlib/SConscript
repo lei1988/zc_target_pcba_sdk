@@ -1,0 +1,14 @@
+import zc_config
+from building import *
+import os
+
+cwd = GetCurrentDir()
+CPPPATH = [cwd]
+src = Split("""
+hello.c
+mycpp_test.cpp
+""")
+
+group = DefineGroup('hello', src, depend = [''], CPPPATH = CPPPATH)
+
+Return('group')
