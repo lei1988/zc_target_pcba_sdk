@@ -1,0 +1,6 @@
+# 电动牙刷 LPC824 板级配置
+config BOARD_LPC824_TOOTHBRUSH_INFO
+    bool
+    default y
+    help
+        "电动牙刷板级配置：LPC824（NXP），组件与引脚见 board_config.h。"

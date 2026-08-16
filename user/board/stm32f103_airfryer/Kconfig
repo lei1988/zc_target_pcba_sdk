@@ -1,0 +1,13 @@
+# 空气炸锅 STM32F103 板级配置
+# 依赖前提（在 Soc Chip Select 菜单手工选择）：
+#   - Soc Chip Select -> ARM Architecture -> ST -> STM32F1xx
+#   - On-chip Peripheral Drivers -> 勾选 GPIO / PWM / ADC / TIMER
+# mod_comp 组件：actuator/zc_heater_comp、motor/zc_fan_motor_comp、
+#   sensor/zc_temp_comp、audio/zc_buzzer_comp、input/zc_button_comp
+
+config BOARD_STM32F103_AIRFRYER_INFO
+    bool
+    default y
+    help
+        "空气炸锅板级配置：加热丝/风扇/温度NTC/蜂鸣器/按键，
+         所有引脚与阈值均在 board_config.h 中以宏定义存档。"

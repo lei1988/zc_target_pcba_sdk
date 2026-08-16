@@ -1,0 +1,263 @@
+menuconfig BSP_USING_I2C
+    bool "Enable I2C"
+    default n
+    help
+        "Select this option to enable I2C support."
+    
+    if BSP_USING_I2C
+        menuconfig BSP_USING_I2C0
+            bool "Enable I2C0"
+            default n
+            help
+                "Select this option to enable I2C0 support."
+            
+            if BSP_USING_I2C0
+                config BSP_USING_I2C0_FREQUENCY
+                    int "I2C0 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C0 communication in Hz."
+                
+                config BSP_USING_I2C0_ADDRESS_WIDTH
+                    int "I2C0 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C0 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C0_TX_DMA
+                    bool "Enable I2C0 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C0 transmission."
+                
+                config BSP_USING_I2C0_RX_DMA
+                    bool "Enable I2C0 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C0 reception."
+            endif
+
+        menuconfig BSP_USING_I2C1
+            bool "Enable I2C1"
+            default n
+            help
+                "Select this option to enable I2C1 support."
+
+            if BSP_USING_I2C1
+                config BSP_USING_I2C1_FREQUENCY
+                    int "I2C1 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C1 communication in Hz."
+                
+                config BSP_USING_I2C1_ADDRESS_WIDTH
+                    int "I2C1 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C1 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C1_TX_DMA
+                    bool "Enable I2C1 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C1 transmission."
+                
+                config BSP_USING_I2C1_RX_DMA
+                    bool "Enable I2C1 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C1 reception."
+            endif
+
+        menuconfig BSP_USING_I2C2
+            bool "Enable I2C2"
+            default n
+            help
+                "Select this option to enable I2C2 support."
+
+            if BSP_USING_I2C2
+                config BSP_USING_I2C2_FREQUENCY
+                    int "I2C2 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C2 communication in Hz."
+                
+                config BSP_USING_I2C2_ADDRESS_WIDTH
+                    int "I2C2 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C2 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C2_TX_DMA
+                    bool "Enable I2C2 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C2 transmission."
+                
+                config BSP_USING_I2C2_RX_DMA
+                    bool "Enable I2C2 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C2 reception."
+            endif
+
+        menuconfig BSP_USING_I2C3
+            bool "Enable I2C3"
+            default n
+            help
+                "Select this option to enable I2C3 support."
+
+            if BSP_USING_I2C3
+                config BSP_USING_I2C3_FREQUENCY
+                    int "I2C3 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C3 communication in Hz."
+                
+                config BSP_USING_I2C3_ADDRESS_WIDTH
+                    int "I2C3 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C3 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C3_TX_DMA
+                    bool "Enable I2C3 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C3 transmission."
+                
+                config BSP_USING_I2C3_RX_DMA
+                    bool "Enable I2C3 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C3 reception."
+            endif
+
+        menuconfig BSP_USING_I2C4
+            bool "Enable I2C4"
+            default n
+            help
+                "Select this option to enable I2C4 support."
+
+            if BSP_USING_I2C4
+                config BSP_USING_I2C4_FREQUENCY
+                    int "I2C4 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C4 communication in Hz."
+                
+                config BSP_USING_I2C4_ADDRESS_WIDTH
+                    int "I2C4 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C4 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C4_TX_DMA
+                    bool "Enable I2C4 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C4 transmission."
+                
+                config BSP_USING_I2C4_RX_DMA
+                    bool "Enable I2C4 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C4 reception."
+            endif
+
+        menuconfig BSP_USING_I2C5
+            bool "Enable I2C5"
+            default n
+            help
+                "Select this option to enable I2C5 support."
+
+            if BSP_USING_I2C5
+                config BSP_USING_I2C5_FREQUENCY
+                    int "I2C5 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C5 communication in Hz."
+                
+                config BSP_USING_I2C5_ADDRESS_WIDTH
+                    int "I2C5 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C5 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C5_TX_DMA
+                    bool "Enable I2C5 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C5 transmission."
+                
+                config BSP_USING_I2C5_RX_DMA
+                    bool "Enable I2C5 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C5 reception."
+            endif
+
+        menuconfig BSP_USING_I2C6
+            bool "Enable I2C6"
+            default n
+            help
+                "Select this option to enable I2C6 support."
+
+            if BSP_USING_I2C6
+                config BSP_USING_I2C6_FREQUENCY
+                    int "I2C6 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C6 communication in Hz."
+                
+                config BSP_USING_I2C6_ADDRESS_WIDTH
+                    int "I2C6 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C6 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C6_TX_DMA
+                    bool "Enable I2C6 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C6 transmission."
+                
+                config BSP_USING_I2C6_RX_DMA
+                    bool "Enable I2C6 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C6 reception."
+            endif
+
+        menuconfig BSP_USING_I2C7
+            bool "Enable I2C7"
+            default n
+            help
+                "Select this option to enable I2C7 support."
+
+            if BSP_USING_I2C7
+                config BSP_USING_I2C7_FREQUENCY
+                    int "I2C7 Frequency"
+                    default 100000
+                    help
+                        "Set the frequency for I2C7 communication in Hz."
+                
+                config BSP_USING_I2C7_ADDRESS_WIDTH
+                    int "I2C7 Address Width"
+                    default 7
+                    help
+                        "Set the address width for I2C7 communication (7 or 10 bits)."
+                
+                config BSP_USING_I2C7_TX_DMA
+                    bool "Enable I2C7 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C7 transmission."
+                
+                config BSP_USING_I2C7_RX_DMA
+                    bool "Enable I2C7 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for I2C7 reception."
+            endif
+    endif

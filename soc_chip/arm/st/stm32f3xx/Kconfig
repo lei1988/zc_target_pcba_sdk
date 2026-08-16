@@ -1,0 +1,70 @@
+choice
+    prompt "STM32F3xx SOC Chip select"
+    default STM32F3XX_NOP
+
+    config STM32F3XX_NOP
+        bool "STM32F3xx_NOP"
+        help
+            "Select this option to build for STM32F3xx devices."
+
+    config STM32F301x
+        bool "STM32F301x"
+        help
+            "Select this option to build for STM32F301x devices."
+
+    config STM32F302x
+        bool "STM32F302x"
+        help
+            "Select this option to build for STM32F302x devices."
+
+    config STM32F303x
+        bool "STM32F303x"
+        help
+            "Select this option to build for STM32F303x devices."
+
+    config STM32F305x
+        bool "STM32F305x"
+        help
+            "Select this option to build for STM32F305x devices."
+
+    config STM32F307x
+        bool "STM32F307x"
+        help
+            "Select this option to build for STM32F307x devices."
+
+    config STM32F318x
+        bool "STM32F318x"
+        help
+            "Select this option to build for STM32F318x devices."
+
+    config STM32F328x
+        bool "STM32F328x"
+        help
+            "Select this option to build for STM32F328x devices."
+
+    config STM32F334x
+        bool "STM32F334x"
+        help
+            "Select this option to build for STM32F334x devices."
+
+    config STM32F358x
+        bool "STM32F358x"
+        help
+            "Select this option to build for STM32F358x devices."
+
+    config STM32F373x
+        bool "STM32F373x"
+        help
+            "Select this option to build for STM32F373x devices."
+
+    config STM32F378x
+        bool "STM32F378x"
+        help
+            "Select this option to build for STM32F378x devices."
+
+    config STM32F398x
+        bool "STM32F398x"
+        help
+            "Select this option to build for STM32F398x devices."
+
+endchoice

@@ -1,0 +1,6 @@
+# 扫地机器人 ESP32-S3 板级配置
+config BOARD_ESP32S3_ROBOTVACUUM_INFO
+    bool
+    default y
+    help
+        "扫地机器人板级配置：ESP32-S3（Espressif），组件与引脚见 board_config.h。"

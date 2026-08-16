@@ -1,0 +1,6 @@
+# 烟雾探测器 PSoC4 板级配置
+config BOARD_PSOC4_SMOKEDETECTOR_INFO
+    bool
+    default y
+    help
+        "烟雾探测器板级配置：PSoC4（Infineon），组件与引脚见 board_config.h。"

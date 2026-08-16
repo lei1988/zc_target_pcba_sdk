@@ -1,0 +1,114 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_NRF52XX']):
+
+    # 型号宏映射：Kconfig 选项 → Nordic nrfx SDK 期望的设备宏
+    if GetDepend(['SOC_NRF52805']): CPPDEFINES += ['NRF52805_XXAA']
+    if GetDepend(['SOC_NRF52810']): CPPDEFINES += ['NRF52810_XXAA']
+    if GetDepend(['SOC_NRF52811']): CPPDEFINES += ['NRF52811_XXAA']
+    if GetDepend(['SOC_NRF52820']): CPPDEFINES += ['NRF52820_XXAA']
+    if GetDepend(['SOC_NRF52832']): CPPDEFINES += ['NRF52832_XXAA']
+    if GetDepend(['SOC_NRF52833']): CPPDEFINES += ['NRF52833_XXAA']
+    if GetDepend(['SOC_NRF52840']): CPPDEFINES += ['NRF52840_XXAA']
+
+    # CMSIS 源文件
+    cmsis_src_dir = cwd + '/cmsis/Source'
+    if os.path.isdir(cmsis_src_dir):
+        # 系统初始化文件
+        sys_map = {
+            'SOC_NRF52805': 'system_nrf52805.c',
+            'SOC_NRF52810': 'system_nrf52810.c',
+            'SOC_NRF52811': 'system_nrf52811.c',
+            'SOC_NRF52820': 'system_nrf52820.c',
+            'SOC_NRF52832': 'system_nrf52.c',
+            'SOC_NRF52833': 'system_nrf52833.c',
+            'SOC_NRF52840': 'system_nrf52840.c',
+        }
+        startup_map = {
+            'SOC_NRF52805': 'gcc_startup_nrf52805.S',
+            'SOC_NRF52810': 'gcc_startup_nrf52810.S',
+            'SOC_NRF52811': 'gcc_startup_nrf52811.S',
+            'SOC_NRF52820': 'gcc_startup_nrf52820.S',
+            'SOC_NRF52832': 'gcc_startup_nrf52.S',
+            'SOC_NRF52833': 'gcc_startup_nrf52833.S',
+            'SOC_NRF52840': 'gcc_startup_nrf52840.S',
+        }
+        for dep, sys_file in sys_map.items():
+            if GetDepend([dep]):
+                fpath = cmsis_src_dir + '/' + sys_file
+                if os.path.isfile(fpath):
+                    src += [fpath]
+                break
+        else:
+            # 默认
+            fpath = cmsis_src_dir + '/system_nrf52.c'
+            if os.path.isfile(fpath):
+                src += [fpath]
+
+        for dep, startup_file in startup_map.items():
+            if GetDepend([dep]):
+                fpath = cmsis_src_dir + '/' + startup_file
+                if os.path.isfile(fpath):
+                    src += [fpath]
+                break
+        else:
+            fpath = cmsis_src_dir + '/gcc_startup_nrf52.S'
+            if os.path.isfile(fpath):
+                src += [fpath]
+
+    # nrfx HAL 源文件
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        if GetDepend(['BSP_USING_GPIO']):
+            if os.path.isfile(hal_src_dir + '/nrfx_gpiote.c'):
+                src += [hal_src_dir + '/nrfx_gpiote.c']
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/nrfx_uarte.c'):
+                src += [hal_src_dir + '/nrfx_uarte.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/nrfx_spim.c'):
+                src += [hal_src_dir + '/nrfx_spim.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/nrfx_twim.c'):
+                src += [hal_src_dir + '/nrfx_twim.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/nrfx_saadc.c'):
+                src += [hal_src_dir + '/nrfx_saadc.c']
+        if GetDepend(['BSP_USING_PWM']):
+            if os.path.isfile(hal_src_dir + '/nrfx_pwm.c'):
+                src += [hal_src_dir + '/nrfx_pwm.c']
+        if GetDepend(['BSP_USING_TIMER']):
+            if os.path.isfile(hal_src_dir + '/nrfx_timer.c'):
+                src += [hal_src_dir + '/nrfx_timer.c']
+
+    # 我们的芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_TIMER']):   src += ['drv/drv_timer.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,                        # nrf52xx_hal_conf.h
+    ]
+
+group = DefineGroup('nrf52xx', src,
+                    depend=['SOC_NRF52XX'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+Return('group')

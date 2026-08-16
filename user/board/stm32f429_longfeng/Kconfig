@@ -1,0 +1,19 @@
+# STM32F429 隆丰电子 板级配置
+#
+# 依赖前提（在 Soc Chip Select 菜单中手工选择，本文件不强制 select，
+# 避免与 SOC_STM32F4XX 所在 choice 产生冲突；board.c 会在编译期用
+# #error 检查 STM32F429xx 宏是否已定义）：
+#   - SOC Chip Select -> ARM Architecture series -> ST Microelectronics -> STM32F4xx -> STM32F429x
+#   - On-chip Peripheral Drivers -> 勾选 GPIO / PWM / ADC / I2C
+#
+# Motor Class -> ZC_BL_MOTOR_COMP_EN 与 Sensor Class -> ZC_LIGHT_COMP_EN
+# 也需要在 mod_comp 菜单中手工启用，具体实施步骤见
+# doc/stm324f429_隆丰电子_pcba测试用例.md。
+
+config BOARD_STM32F429_LONGFENG_INFO
+    bool
+    default y
+    help
+        "占位符：本板级子菜单当前无需额外可配置项，
+        所有引脚/参数均在 board_config.h 中以宏定义形式存档管理。
+        当前引脚号为占位值，正式项目前需替换为客户确认的真实引脚表。"

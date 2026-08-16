@@ -1,0 +1,28 @@
+choice
+    prompt "GD32W51x SOC Chip select"
+    default GD32W51X
+
+    config GD32W51X_NOP
+        bool "GD32W51X_NOP"
+        help
+            "Do not select any GD32W51x device."
+
+    config GD32W51X
+        bool "GD32W51X"
+        help
+            "Select this option to build for GD32W51x devices (base/common,
+            no DCI/HPDF peripherals)."
+
+    config GD32W515PI
+        bool "GD32W515PI"
+        help
+            "Select this option to build for GD32W515PI devices (adds
+            DCI/HPDF peripheral support on top of the GD32W51x base)."
+
+    config GD32W515P0
+        bool "GD32W515P0"
+        help
+            "Select this option to build for GD32W515P0 devices (adds
+            DCI/HPDF peripheral support on top of the GD32W51x base)."
+
+endchoice

@@ -1,0 +1,80 @@
+choice
+    prompt "STM32F7xx SOC Chip select"
+    default STM32F7XX_NOP
+
+    config STM32F7XX_NOP
+        bool "STM32F7xx_NOP"
+        help
+            "Select this option to build for STM32F7xx devices."
+    
+    config STM32F722x
+        bool "STM32F722x"
+        help
+            "Select this option to build for STM32F722x devices."
+    
+    config STM32F723x
+        bool "STM32F723x"
+        help
+            "Select this option to build for STM32F723x devices."
+    
+    config STM32F730x
+        bool "STM32F730x"
+        help
+            "Select this option to build for STM32F730x devices."
+
+    config STM32F732x
+        bool "STM32F732x"
+        help
+            "Select this option to build for STM32F732x devices."
+
+    config STM32F733x
+        bool "STM32F733x"
+        help
+            "Select this option to build for STM32F733x devices."
+
+    config STM32F745x
+        bool "STM32F745x"
+        help
+            "Select this option to build for STM32F745x devices."
+    
+    config STM32F746x
+        bool "STM32F746x"
+        help
+            "Select this option to build for STM32F746x devices."
+
+    config STM32F750x
+        bool "STM32F750x"
+        help
+            "Select this option to build for STM32F750x devices."
+
+    config STM32F756x
+        bool "STM32F756x"
+        help
+            "Select this option to build for STM32F756x devices."
+
+    config STM32F765x
+        bool "STM32F765x"
+        help
+            "Select this option to build for STM32F765x devices."
+
+    config STM32F767x
+        bool "STM32F767x"
+        help
+            "Select this option to build for STM32F767x devices."
+
+    config STM32F769x
+        bool "STM32F769x"
+        help
+            "Select this option to build for STM32F769x devices."
+
+    config STM32F777x
+        bool "STM32F777x"
+        help
+            "Select this option to build for STM32F777x devices."
+
+    config STM32F779x
+        bool "STM32F779x"
+        help
+            "Select this option to build for STM32F779x devices."
+
+endchoice

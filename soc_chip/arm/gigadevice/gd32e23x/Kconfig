@@ -1,0 +1,20 @@
+choice
+    prompt "GD32E23x SOC Chip select"
+    default GD32E23X_NOP
+
+    config GD32E23X_NOP
+        bool "GD32E23x_NOP"
+        help
+            "Select this option to build for GD32E23x devices."
+
+    config GD32E230
+        bool "GD32E230"
+        help
+            "Select this option to build for GD32E230 devices."
+
+    config GD32E231
+        bool "GD32E231"
+        help
+            "Select this option to build for GD32E231 devices."
+
+endchoice

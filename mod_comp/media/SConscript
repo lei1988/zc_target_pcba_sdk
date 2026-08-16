@@ -1,0 +1,11 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_CAMERA_COMP_EN']):   src += ['zc_camera_comp.c']
+if GetDepend(['ZC_DISPLAY_COMP_EN']):   src += ['zc_display_comp.c']
+if GetDepend(['ZC_TP_COMP_EN']):   src += ['zc_tp_comp.c']
+
+group = DefineGroup('mod_media', src, depend=['ZC_MEDIA_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

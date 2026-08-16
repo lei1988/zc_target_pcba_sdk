@@ -1,5 +1,7 @@
 menu "User Config Select"
 
+    source "user/board/Kconfig"
+
     menuconfig TARGET_EXEC_FILE
         bool "Build Executable File Enable"
         default n
@@ -16,7 +18,7 @@ menu "User Config Select"
             # 注意：在设置链接脚本时，不用带后缀名，由编译器系统自动去查找
             config TARGET_LINK_SCRIPT_PATH
                 string "Link Executable Script Path Set"
-                default "/path/xxx/yyy/zzz."
+                default ""
                 help
                     "Set Link Executable Script Path"
         endif

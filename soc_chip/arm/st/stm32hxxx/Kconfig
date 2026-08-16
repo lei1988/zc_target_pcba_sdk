@@ -1,0 +1,180 @@
+choice
+    prompt "STM32Hxxx SOC Chip select"
+    default STM32H7XX_NOP
+
+    config STM32H7XX_NOP
+        bool "STM32H7xx_NOP"
+        help
+            "Select this option to build for STM32H7xx devices."
+    
+    config STM32H503x
+        bool "STM32H503x"
+        help
+            "Select this option to build for STM32H503x devices."
+    
+    config STM32H523x
+        bool "STM32H523x"
+        help
+            "Select this option to build for STM32H523x devices."
+
+    config STM32H533x
+        bool "STM32H533x"
+        help
+            "Select this option to build for STM32H533x devices."
+
+    config STM32H562x
+        bool "STM32H562x"
+        help
+            "Select this option to build for STM32H562x devices."
+
+    config STM32H563x
+        bool "STM32H563x"
+        help
+            "Select this option to build for STM32H563x devices."
+
+    config STM32H573x
+        bool "STM32H573x"
+        help
+            "Select this option to build for STM32H573x devices."
+
+    config STM32H5Exx
+        bool "STM32H5Exx"
+        help
+            "Select this option to build for STM32H5Exx devices."
+
+    config STM32H723x
+        bool "STM32H723x"
+        help
+            "Select this option to build for STM32H723x devices."
+
+    config STM32H725x
+        bool "STM32H725x"
+        help
+            "Select this option to build for STM32H725x devices."
+
+    config STM32H730x
+        bool "STM32H730x"
+        help
+            "Select this option to build for STM32H730x devices."
+
+    config STM32H730xQ
+        bool "STM32H730xQ"
+        help
+            "Select this option to build for STM32H730x Q-flash devices."
+
+    config STM32H733x
+        bool "STM32H733x"
+        help
+            "Select this option to build for STM32H733x devices."
+
+    config STM32H735x
+        bool "STM32H735x"
+        help
+            "Select this option to build for STM32H735x devices."
+
+    config STM32H742x
+        bool "STM32H742x"
+        help
+            "Select this option to build for STM32H742x devices."
+
+    config STM32H743x
+        bool "STM32H743x"
+        help
+            "Select this option to build for STM32H743x devices."
+
+    config STM32H745x
+        bool "STM32H745x"
+        help
+            "Select this option to build for STM32H745x devices."
+
+    config STM32H747x
+        bool "STM32H747x"
+        help
+            "Select this option to build for STM32H747x devices."
+
+    config STM32H750x
+        bool "STM32H750x"
+        help
+            "Select this option to build for STM32H750x devices."
+
+    config STM32H753x
+        bool "STM32H753x"
+        help
+            "Select this option to build for STM32H753x devices."
+
+    config STM32H755x
+        bool "STM32H755x"
+        help
+            "Select this option to build for STM32H755x devices."
+
+    config STM32H757x
+        bool "STM32H757x"
+        help
+            "Select this option to build for STM32H757x devices."
+
+    config STM32H7A3x
+        bool "STM32H7A3x"
+        help
+            "Select this option to build for STM32H7A3x devices."
+
+    config STM32H7A3xQ
+        bool "STM32H7A3xQ"
+        help
+            "Select this option to build for STM32H7A3x Q-flash devices."
+
+    config STM32H7B0x
+        bool "STM32H7B0x"
+        help
+            "Select this option to build for STM32H7B0x devices."
+
+    config STM32H7B0xQ
+        bool "STM32H7B0xQ"
+        help
+            "Select this option to build for STM32H7B0x Q-flash devices."
+
+    config STM32H7B3x
+        bool "STM32H7B3x"
+        help
+            "Select this option to build for STM32H7B3x devices."
+
+    config STM32H7B3xQ
+        bool "STM32H7B3xQ"
+        help
+            "Select this option to build for STM32H7B3x Q-flash devices."
+
+    config STM32H7R3xx
+        bool "STM32H7R3xx"
+        help
+            "Select this option to build for STM32H7R3xx devices."
+
+    config STM32H7R7xx
+        bool "STM32H7R7xx"
+        help
+            "Select this option to build for STM32H7R7xx devices."
+
+    config STM32H7S3xx
+        bool "STM32H7S3xx"
+        help
+            "Select this option to build for STM32H7S3xx devices."
+
+    config STM32H7S7xx
+        bool "STM32H7S7xx"
+        help
+            "Select this option to build for STM32H7S7xx devices."
+
+    config STM32N645xx
+        bool "STM32N645xx"
+        help
+            "Select this option to build for STM32N645xx devices."
+
+    config STM32N647xx
+        bool "STM32N647xx"
+        help
+            "Select this option to build for STM32N647xx devices."
+
+    config STM32N655xx
+        bool "STM32N655xx"
+        help
+            "Select this option to build for STM32N655xx devices."
+
+endchoice

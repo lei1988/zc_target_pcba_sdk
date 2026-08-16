@@ -1,0 +1,6 @@
+# 加湿器 M460ACAE 板级配置
+config BOARD_M460_HUMIDIFIER_INFO
+    bool
+    default y
+    help
+        "加湿器板级配置：M460ACAE（Nuvoton），组件与引脚见 board_config.h。"

@@ -1,0 +1,130 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_STM32F7XX']):
+
+    # 型号宏映射：Kconfig 选项 → ST HAL 期望的设备宏
+    dev_macro = ''
+    if GetDepend(['STM32F722x']): dev_macro = 'STM32F722xx'
+    if GetDepend(['STM32F723x']): dev_macro = 'STM32F723xx'
+    if GetDepend(['STM32F730x']): dev_macro = 'STM32F730xx'
+    if GetDepend(['STM32F732x']): dev_macro = 'STM32F732xx'
+    if GetDepend(['STM32F733x']): dev_macro = 'STM32F733xx'
+    if GetDepend(['STM32F745x']): dev_macro = 'STM32F745xx'
+    if GetDepend(['STM32F746x']): dev_macro = 'STM32F746xx'
+    if GetDepend(['STM32F750x']): dev_macro = 'STM32F750xx'
+    if GetDepend(['STM32F756x']): dev_macro = 'STM32F756xx'
+    if GetDepend(['STM32F765x']): dev_macro = 'STM32F765xx'
+    if GetDepend(['STM32F767x']): dev_macro = 'STM32F767xx'
+    if GetDepend(['STM32F769x']): dev_macro = 'STM32F769xx'
+    if GetDepend(['STM32F777x']): dev_macro = 'STM32F777xx'
+    if GetDepend(['STM32F779x']): dev_macro = 'STM32F779xx'
+    if dev_macro:
+        CPPDEFINES += [dev_macro]
+
+    # CMSIS 启动文件与系统初始化（时钟树 SystemInit）
+    tpl_dir = cwd + '/cmsis/Source/Templates'
+    sys_file = tpl_dir + '/system_stm32f7xx.c'
+    if os.path.isfile(sys_file):
+        src += [sys_file]
+    if dev_macro:
+        startup = tpl_dir + '/gcc/startup_' + dev_macro.lower() + '.s'
+        if os.path.isfile(startup):
+            src += [startup]
+
+    # HAL 必选源文件
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        hal_always = [
+            'stm32f7xx_hal.c',
+            'stm32f7xx_hal_rcc.c',
+            'stm32f7xx_hal_rcc_ex.c',
+            'stm32f7xx_hal_cortex.c',
+            'stm32f7xx_hal_pwr.c',
+            'stm32f7xx_hal_pwr_ex.c',
+            'stm32f7xx_hal_flash.c',
+            'stm32f7xx_hal_flash_ex.c',
+            'stm32f7xx_hal_dma.c',
+            'stm32f7xx_hal_dma_ex.c',
+        ]
+        for f in hal_always:
+            fpath = hal_src_dir + '/' + f
+            if os.path.isfile(fpath):
+                src += [fpath]
+
+        if GetDepend(['BSP_USING_GPIO']):
+            src += [hal_src_dir + '/stm32f7xx_hal_gpio.c']
+        if GetDepend(['BSP_USING_UART']):
+            src += [hal_src_dir + '/stm32f7xx_hal_uart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            src += [hal_src_dir + '/stm32f7xx_hal_spi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            src += [hal_src_dir + '/stm32f7xx_hal_i2c.c']
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_hal_i2c_ex.c'):
+                src += [hal_src_dir + '/stm32f7xx_hal_i2c_ex.c']
+        if GetDepend(['BSP_USING_ADC']):
+            src += [hal_src_dir + '/stm32f7xx_hal_adc.c']
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_hal_adc_ex.c'):
+                src += [hal_src_dir + '/stm32f7xx_hal_adc_ex.c']
+        if GetDepend(['BSP_USING_PWM']) or GetDepend(['BSP_USING_TIMER']):
+            src += [hal_src_dir + '/stm32f7xx_hal_tim.c']
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_hal_tim_ex.c'):
+                src += [hal_src_dir + '/stm32f7xx_hal_tim_ex.c']
+        if GetDepend(['BSP_USING_CAN']):
+            src += [hal_src_dir + '/stm32f7xx_hal_can.c']
+        if GetDepend(['BSP_USING_DAC']):
+            src += [hal_src_dir + '/stm32f7xx_hal_dac.c']
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_hal_dac_ex.c'):
+                src += [hal_src_dir + '/stm32f7xx_hal_dac_ex.c']
+        if GetDepend(['BSP_USING_I2S']):
+            src += [hal_src_dir + '/stm32f7xx_hal_i2s.c']
+        if GetDepend(['BSP_USING_LCD']):
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_hal_sram.c'):
+                src += [hal_src_dir + '/stm32f7xx_hal_sram.c']  # FMC
+        if GetDepend(['BSP_USING_SDIO']):
+            src += [hal_src_dir + '/stm32f7xx_hal_sd.c']        # SDMMC1
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_ll_sdmmc.c'):
+                src += [hal_src_dir + '/stm32f7xx_ll_sdmmc.c']
+        if GetDepend(['BSP_USING_USB']):
+            src += [hal_src_dir + '/stm32f7xx_hal_pcd.c']
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_hal_pcd_ex.c'):
+                src += [hal_src_dir + '/stm32f7xx_hal_pcd_ex.c']
+            if os.path.isfile(hal_src_dir + '/stm32f7xx_ll_usb.c'):
+                src += [hal_src_dir + '/stm32f7xx_ll_usb.c']
+
+    # 我们的芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+    if GetDepend(['BSP_USING_TIMER']):  src += ['drv/drv_timer.c']
+    if GetDepend(['BSP_USING_CAN']):    src += ['drv/drv_can.c']
+    if GetDepend(['BSP_USING_DAC']):    src += ['drv/drv_dac.c']
+    if GetDepend(['BSP_USING_I2S']):    src += ['drv/drv_i2s.c']
+    if GetDepend(['BSP_USING_LCD']):    src += ['drv/drv_lcd.c']
+    if GetDepend(['BSP_USING_SDIO']):   src += ['drv/drv_sdio.c']
+    if GetDepend(['BSP_USING_USB']):    src += ['drv/drv_usb.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,                        # stm32f7xx_hal_conf.h
+    ]
+
+group = DefineGroup('stm32f7xx', src,
+                    depend=['SOC_STM32F7XX'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+Return('group')

@@ -1,0 +1,16 @@
+choice
+    prompt "ESP32S3 SOC Chip select"
+    default ESP32S3_NOP
+
+    config ESP32S3_NOP
+        bool "ESP32S3_NOP"
+
+    config SOC_ESP32S3
+        bool "ESP32S3"
+endchoice
+
+if SOC_ESP32S3
+    config SOC_ESPRESSIF_XTENSA
+        bool
+        default y
+endif

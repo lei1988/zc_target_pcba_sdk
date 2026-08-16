@@ -1,0 +1,26 @@
+menuconfig ZC_INPUT_CLASS_EN
+    bool "Enable 输入 class"
+    default n
+    help
+      "输入 类外设测试组件"
+
+if ZC_INPUT_CLASS_EN
+config ZC_BUTTON_COMP_EN
+    bool "Enable 按键 (zc_button_comp)"
+    default n
+    help
+      "按键，接口：GPIO"
+
+config ZC_FINGERPRINT_COMP_EN
+    bool "Enable 指纹传感器 (zc_fingerprint_comp)"
+    default n
+    help
+      "指纹传感器，接口：SPI"
+
+config ZC_IR_COMP_EN
+    bool "Enable 红外遥控收发 (zc_ir_comp)"
+    default n
+    help
+      "红外遥控收发，接口：PWM"
+
+endif

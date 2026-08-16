@@ -1,0 +1,26 @@
+menuconfig ZC_AUDIO_CLASS_EN
+    bool "Enable 音频 class"
+    default n
+    help
+      "音频 类外设测试组件"
+
+if ZC_AUDIO_CLASS_EN
+config ZC_BUZZER_COMP_EN
+    bool "Enable 蜂鸣器 (zc_buzzer_comp)"
+    default n
+    help
+      "蜂鸣器，接口：PWM"
+
+config ZC_MIC_COMP_EN
+    bool "Enable 麦克风 (zc_mic_comp)"
+    default n
+    help
+      "麦克风，接口：I2C"
+
+config ZC_SPEAKER_COMP_EN
+    bool "Enable 扬声器 (zc_speaker_comp)"
+    default n
+    help
+      "扬声器，接口：PWM"
+
+endif

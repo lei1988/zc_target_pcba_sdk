@@ -1,4 +1,115 @@
+MOD_COMP_DIR = $(ZC_DIR)/mod_comp
+
 menu "Module Components Select"
-    
+
+    menuconfig ZC_AUDIO_CLASS_EN
+        bool "Enable 音频 class"
+        default n
+        help
+          "Select Enable 音频 class"
+
+        if ZC_AUDIO_CLASS_EN
+            source "$(MOD_COMP_DIR)/audio/Kconfig"
+        endif
+
+    menuconfig ZC_INPUT_CLASS_EN
+        bool "Enable 输入 class"
+        default n
+        help
+          "Select Enable 输入 class"
+
+        if ZC_INPUT_CLASS_EN
+            source "$(MOD_COMP_DIR)/input/Kconfig"
+        endif
+
+    menuconfig ZC_MEDIA_CLASS_EN
+        bool "Enable 媒体 class"
+        default n
+        help
+          "Select Enable 媒体 class"
+
+        if ZC_MEDIA_CLASS_EN
+            source "$(MOD_COMP_DIR)/media/Kconfig"
+        endif
+
+    menuconfig ZC_MOTOR_CLASS_EN
+        bool "Enable 电机 class"
+        default n
+        help
+          "Select Enable 电机 class"
+
+        if ZC_MOTOR_CLASS_EN
+            source "$(MOD_COMP_DIR)/motor/Kconfig"
+        endif
+
+    menuconfig ZC_NETWORK_CLASS_EN
+        bool "Enable 网络 class"
+        default n
+        help
+          "Select Enable 网络 class"
+
+        if ZC_NETWORK_CLASS_EN
+            source "$(MOD_COMP_DIR)/network/Kconfig"
+        endif
+
+    menuconfig ZC_SENSOR_CLASS_EN
+        bool "Enable 传感器 class"
+        default n
+        help
+          "Select Enable 传感器 class"
+
+        if ZC_SENSOR_CLASS_EN
+            source "$(MOD_COMP_DIR)/sensor/Kconfig"
+        endif
+
+    menuconfig ZC_SOC_PERIPHERAL_CLASS_EN
+        bool "Enable SOC外设 class"
+        default n
+        help
+          "Select Enable SOC外设 class"
+
+        if ZC_SOC_PERIPHERAL_CLASS_EN
+            source "$(MOD_COMP_DIR)/soc_peripheral/Kconfig"
+        endif
+
+    menuconfig ZC_STORE_CLASS_EN
+        bool "Enable 存储 class"
+        default n
+        help
+          "Select Enable 存储 class"
+
+        if ZC_STORE_CLASS_EN
+            source "$(MOD_COMP_DIR)/store/Kconfig"
+        endif
+
+    menuconfig ZC_POWER_CLASS_EN
+        bool "Enable 电源 class"
+        default n
+        help
+          "Select Enable 电源 class"
+
+        if ZC_POWER_CLASS_EN
+            source "$(MOD_COMP_DIR)/power/Kconfig"
+        endif
+
+    menuconfig ZC_ACTUATOR_CLASS_EN
+        bool "Enable 执行器 class"
+        default n
+        help
+          "Select Enable 执行器 class"
+
+        if ZC_ACTUATOR_CLASS_EN
+            source "$(MOD_COMP_DIR)/actuator/Kconfig"
+        endif
+
+    menuconfig ZC_MISC_CLASS_EN
+        bool "Enable 杂项 class"
+        default n
+        help
+          "Select Enable 杂项 class"
+
+        if ZC_MISC_CLASS_EN
+            source "$(MOD_COMP_DIR)/misc/Kconfig"
+        endif
 
 endmenu

@@ -1,10 +1,10 @@
-ZC_DIR := .
+mainmenu "ZC_Target Configuration"
+
+ZC_DIR = .
 
 source "user/Kconfig"
 source "soc_chip/Kconfig"
-source "software_framework/Kconfig"
-source "module_components/Kconfig"
-source "os/Kconfig"
+source "mod_comp/Kconfig"
 source "lib/Kconfig"
 source "tools/Kconfig"
 

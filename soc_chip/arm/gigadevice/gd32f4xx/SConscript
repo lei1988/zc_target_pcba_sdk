@@ -1,0 +1,91 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_GD32F4XX']):
+
+    # 型号宏映射：Kconfig 选项 → GD32 标准库期望的设备宏
+    if GetDepend(['GD32F405']): CPPDEFINES += ['GD32F405']
+    if GetDepend(['GD32F425']): CPPDEFINES += ['GD32F425']
+    if GetDepend(['GD32F407']): CPPDEFINES += ['GD32F407']
+    if GetDepend(['GD32F427']): CPPDEFINES += ['GD32F427']
+    if GetDepend(['GD32F450']): CPPDEFINES += ['GD32F450']
+    if GetDepend(['GD32F470']): CPPDEFINES += ['GD32F470']
+
+    # CMSIS 源文件
+    cmsis_src_dir = cwd + '/cmsis/Source'
+    if os.path.isdir(cmsis_src_dir):
+        # 系统初始化文件（所有型号共用一份）
+        sys_file = cmsis_src_dir + '/system_gd32f4xx.c'
+        if os.path.isfile(sys_file):
+            src += [sys_file]
+        # 启动文件（根据型号分组选择，多个型号共用同一份启动文件）
+        startup_file = cmsis_src_dir + '/startup_gd32f405_425.s'
+        if GetDepend(['GD32F405']) or GetDepend(['GD32F425']):
+            startup_file = cmsis_src_dir + '/startup_gd32f405_425.s'
+        elif GetDepend(['GD32F407']) or GetDepend(['GD32F427']):
+            startup_file = cmsis_src_dir + '/startup_gd32f407_427.s'
+        elif GetDepend(['GD32F450']) or GetDepend(['GD32F470']):
+            startup_file = cmsis_src_dir + '/startup_gd32f450_470.s'
+        if os.path.isfile(startup_file):
+            src += [startup_file]
+
+    # GD32 标准外设库
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        if GetDepend(['BSP_USING_GPIO']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_gpio.c'):
+                src += [hal_src_dir + '/gd32f4xx_gpio.c']
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_usart.c'):
+                src += [hal_src_dir + '/gd32f4xx_usart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_spi.c'):
+                src += [hal_src_dir + '/gd32f4xx_spi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_i2c.c'):
+                src += [hal_src_dir + '/gd32f4xx_i2c.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_adc.c'):
+                src += [hal_src_dir + '/gd32f4xx_adc.c']
+        if GetDepend(['BSP_USING_PWM']) or GetDepend(['BSP_USING_TIMER']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_timer.c'):
+                src += [hal_src_dir + '/gd32f4xx_timer.c']
+        if GetDepend(['BSP_USING_CAN']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_can.c'):
+                src += [hal_src_dir + '/gd32f4xx_can.c']
+        if GetDepend(['BSP_USING_DAC']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_dac.c'):
+                src += [hal_src_dir + '/gd32f4xx_dac.c']
+        if GetDepend(['BSP_USING_ENET']):
+            if os.path.isfile(hal_src_dir + '/gd32f4xx_enet.c'):
+                src += [hal_src_dir + '/gd32f4xx_enet.c']
+
+    # 我们的芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,                        # gd32f4xx_hal_conf.h
+    ]
+
+group = DefineGroup('gd32f4xx', src,
+                    depend=['SOC_GD32F4XX'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+Return('group')

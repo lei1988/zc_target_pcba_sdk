@@ -1,0 +1,109 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_PSoC4']):
+
+    # 型号宏映射：Kconfig 选项 → PSoC4 PDL 期望的设备宏
+    if GetDepend(['SOC_PSoC4100']): CPPDEFINES += ['CY_PSOC4100']
+    if GetDepend(['SOC_PSoC4200']): CPPDEFINES += ['CY_PSOC4200']
+    if GetDepend(['SOC_PSoC4500']): CPPDEFINES += ['CY_PSOC4500']
+
+    # CMSIS 源文件
+    cmsis_src_dir = cwd + '/cmsis/Source'
+    if os.path.isdir(cmsis_src_dir):
+        # 系统初始化文件
+        sys_file = cmsis_src_dir + '/system_psoc4.c'
+        if os.path.isfile(sys_file):
+            src += [sys_file]
+
+        # 启动文件（根据具体型号选择）
+        if GetDepend(['SOC_PSoC4100']):
+            startup_file = cmsis_src_dir + '/startup_psoc4100s.c'
+        elif GetDepend(['SOC_PSoC4200']):
+            startup_file = cmsis_src_dir + '/startup_psoc4100s.c'  # PSoC4200 uses same startup
+        else:
+            startup_file = cmsis_src_dir + '/startup_psoc4100s.c'
+        if os.path.isfile(startup_file):
+            src += [startup_file]
+
+    # PDL 外设库源文件
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        # 基础模块总是需要
+        hal_always = [
+            'cy_gpio.c',
+            'cy_syslib.c',
+            'cy_sysclk.c',
+            'cy_sysint.c',
+            'cy_syspm.c',
+            'cy_systick.c',
+        ]
+        for f in hal_always:
+            fpath = hal_src_dir + '/' + f
+            if os.path.isfile(fpath):
+                src += [fpath]
+
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/cy_scb_uart.c'):
+                src += [hal_src_dir + '/cy_scb_uart.c']
+            if os.path.isfile(hal_src_dir + '/cy_scb_common.c'):
+                src += [hal_src_dir + '/cy_scb_common.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/cy_scb_spi.c'):
+                src += [hal_src_dir + '/cy_scb_spi.c']
+            if os.path.isfile(hal_src_dir + '/cy_scb_common.c'):
+                src += [hal_src_dir + '/cy_scb_common.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/cy_scb_i2c.c'):
+                src += [hal_src_dir + '/cy_scb_i2c.c']
+            if os.path.isfile(hal_src_dir + '/cy_scb_ezi2c.c'):
+                src += [hal_src_dir + '/cy_scb_ezi2c.c']
+            if os.path.isfile(hal_src_dir + '/cy_scb_common.c'):
+                src += [hal_src_dir + '/cy_scb_common.c']
+        if GetDepend(['BSP_USING_PWM']) or GetDepend(['BSP_USING_TIMER']):
+            if os.path.isfile(hal_src_dir + '/cy_tcpwm_pwm.c'):
+                src += [hal_src_dir + '/cy_tcpwm_pwm.c']
+            if os.path.isfile(hal_src_dir + '/cy_tcpwm_counter.c'):
+                src += [hal_src_dir + '/cy_tcpwm_counter.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/cy_csd.c'):
+                src += [hal_src_dir + '/cy_csd.c']
+
+    # GCC 汇编启动文件
+    gcc_startup_dir = cwd + '/cmsis/Source/Templates/gcc'
+    if os.path.isdir(gcc_startup_dir):
+        startup_s = gcc_startup_dir + '/cy_syslib_gcc.S'
+        if os.path.isfile(startup_s):
+            src += [startup_s]
+
+    # 我们的芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_TIMER']): src += ['drv/drv_timer.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        cwd + '/cmsis/Source',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,                        # psoc4_hal_conf.h
+    ]
+
+group = DefineGroup('psoc4', src,
+                    depend=['SOC_PSoC4'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+Return('group')

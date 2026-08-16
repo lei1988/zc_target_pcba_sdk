@@ -1,0 +1,90 @@
+choice
+    prompt "M460 SOC Chip select"
+    default M460_NOP
+
+    config M460_NOP
+        bool "M460_NOP"
+        help
+            "Select this option to build for M460 devices."
+
+    config M460ACAE
+        bool "M460ACAE"
+        help
+            "Select this option to build for M460ACAE devices."
+
+    config M460AEAE
+        bool "M460AEAE"
+        help
+            "Select this option to build for M460AEAE devices."
+
+    config M460AFAE
+        bool "M460AFAE"
+        help
+            "Select this option to build for M460AFAE devices."
+
+    config M460AGAE
+        bool "M460AGAE"
+        help
+            "Select this option to build for M460AGAE devices."
+
+    config M460BCAE
+        bool "M460BCAE"
+        help
+            "Select this option to build for M460BCAE devices."
+
+    config M460BEAE
+        bool "M460BEAE"
+        help
+            "Select this option to build for M460BEAE devices."
+
+    config M460BFAE
+        bool "M460BFAE"
+        help
+            "Select this option to build for M460BFAE devices."
+
+    config M460BGAE
+        bool "M460BGAE"
+        help
+            "Select this option to build for M460BGAE devices."
+
+    config M460CACAE
+        bool "M460CACAE"
+        help
+            "Select this option to build for M460CACAE devices."
+
+    config M460CAEAE
+        bool "M460CAEAE"
+        help
+            "Select this option to build for M460CAEAE devices."
+
+    config M460CFCAE
+        bool "M460CFCAE"
+        help
+            "Select this option to build for M460CFCAE devices."
+
+    config M460CFEAE
+        bool "M460CFEAE"
+        help
+            "Select this option to build for M460CFEAE devices."
+
+    config M460CGCAC
+        bool "M460CGCAC"
+        help
+            "Select this option to build for M460CGCAC devices."
+
+    config M460CGEAE
+        bool "M460CGEAE"
+        help
+            "Select this option to build for M460CGEAE devices."
+
+    config M460IDLE
+        bool "M460IDLE"
+        help
+            "Select this option to build for M460IDLE devices."
+
+    config M460POWERDOWN
+        bool "M460POWERDOWN"
+        help
+            "Select this option to build for M460POWERDOWN devices."
+
+endchoice

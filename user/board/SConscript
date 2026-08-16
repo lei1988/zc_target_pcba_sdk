@@ -1,0 +1,38 @@
+import os
+from building import *
+
+cwd  = GetCurrentDir()
+objs = []
+
+if GetDepend(['BOARD_STM32F429_CUSTOMER_A']):
+    objs += SConscript('stm32f429_customer_a/SConscript')
+
+if GetDepend(['BOARD_STM32F429_LONGFENG']):
+    objs += SConscript('stm32f429_longfeng/SConscript')
+
+if GetDepend(['BOARD_STM32F103_AIRFRYER']):
+    objs += SConscript('stm32f103_airfryer/SConscript')
+
+
+if GetDepend(['BOARD_GD32E230_SMARTPLUG']):
+    objs += SConscript('gd32e230_smartplug/SConscript')
+
+if GetDepend(['BOARD_LPC824_TOOTHBRUSH']):
+    objs += SConscript('lpc824_toothbrush/SConscript')
+
+if GetDepend(['BOARD_TM4C123_MASSAGEGUN']):
+    objs += SConscript('tm4c123_massagegun/SConscript')
+
+if GetDepend(['BOARD_PSOC4_SMOKEDETECTOR']):
+    objs += SConscript('psoc4_smokedetector/SConscript')
+
+if GetDepend(['BOARD_ESP32S3_ROBOTVACUUM']):
+    objs += SConscript('esp32s3_robotvacuum/SConscript')
+
+if GetDepend(['BOARD_NRF52832_SMARTWATCH']):
+    objs += SConscript('nrf52832_smartwatch/SConscript')
+
+if GetDepend(['BOARD_M460_HUMIDIFIER']):
+    objs += SConscript('m460_humidifier/SConscript')
+
+Return('objs')

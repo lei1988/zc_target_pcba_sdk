@@ -1,0 +1,6 @@
+# 筋膜枪 TM4C123Gx 板级配置
+config BOARD_TM4C123_MASSAGEGUN_INFO
+    bool
+    default y
+    help
+        "筋膜枪板级配置：TM4C123Gx（TI），组件与引脚见 board_config.h。"

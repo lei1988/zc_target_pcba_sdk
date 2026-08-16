@@ -1,0 +1,126 @@
+BOARD_DIR = $(ZC_DIR)/user/board
+
+menu "Board Select"
+
+    choice
+        prompt "Target PCBA board select"
+        default BOARD_NONE
+
+        config BOARD_NONE
+            bool "No board (generic build)"
+            help
+                "No specific customer board selected."
+
+        config BOARD_STM32F429_CUSTOMER_A
+            bool "STM32F429 Customer A PCBA"
+            help
+                "STM32F429ZIT6 based customer PCBA: BLDC/FOC motor control,
+                RGB888 LTDC display, external SPI NOR flash, RGB status LED,
+                USB OTG FS, BH1750 light sensor.
+
+                Requires: SOC chip = STM32F429x (soc_chip/arm/st/stm32f4xx),
+                and BSP_USING_GPIO/PWM/ADC/I2C/SPI/TIMER/USB/LCD enabled.
+                board.c checks these at compile time and fails with a clear
+                #error if the SOC chip selection doesn't match."
+
+        config BOARD_STM32F429_LONGFENG
+            bool "STM32F429 Longfeng Electronics PCBA"
+            help
+                "STM32F429 based Longfeng Electronics PCBA test case:
+                BLDC/FOC motor control (current feedback via ADC),
+                BH1750 ambient light sensor (I2C).
+
+                Pin assignments in board_config.h are currently placeholders
+                copied from stm32f429_customer_a pending customer sign-off;
+                see doc/stm324f429_隆丰电子_pcba测试用例.md for the full plan.
+
+                Requires: SOC chip = STM32F429x (soc_chip/arm/st/stm32f4xx),
+                and BSP_USING_GPIO/PWM/ADC/I2C enabled."
+
+        config BOARD_STM32F103_AIRFRYER
+            bool "STM32F103 Air Fryer PCBA"
+            help
+                "STM32F103C8 based air fryer PCBA test case:
+                heater, fan motor, temperature NTC, buzzer, button.
+
+                Requires: SOC chip = STM32F103x (soc_chip/arm/st/stm32f1xx),
+                and BSP_USING_GPIO/PWM/ADC/TIMER enabled."
+
+        config BOARD_GD32E230_SMARTPLUG
+            bool "GD32E230 智能插座 PCBA"
+            help
+                "GD32E230 based 智能插座 PCBA test case. See board_config.h."
+
+        config BOARD_LPC824_TOOTHBRUSH
+            bool "LPC824 电动牙刷 PCBA"
+            help
+                "LPC824 based 电动牙刷 PCBA test case. See board_config.h."
+
+        config BOARD_TM4C123_MASSAGEGUN
+            bool "TM4C123 筋膜枪 PCBA"
+            help
+                "TM4C123 based 筋膜枪 PCBA test case. See board_config.h."
+
+        config BOARD_PSOC4_SMOKEDETECTOR
+            bool "PSoC4 烟雾探测器 PCBA"
+            help
+                "PSoC4 based 烟雾探测器 PCBA test case. See board_config.h."
+
+        config BOARD_ESP32S3_ROBOTVACUUM
+            bool "ESP32-S3 扫地机器人 PCBA"
+            help
+                "ESP32-S3 based 扫地机器人 PCBA test case. See board_config.h."
+
+        config BOARD_NRF52832_SMARTWATCH
+            bool "nRF52832 智能手表 PCBA"
+            help
+                "nRF52832 based 智能手表 PCBA test case. See board_config.h."
+
+        config BOARD_M460_HUMIDIFIER
+            bool "M460 加湿器 PCBA"
+            help
+                "M460 based 加湿器 PCBA test case. See board_config.h."
+    endchoice
+
+    if BOARD_STM32F429_CUSTOMER_A
+        source "$(BOARD_DIR)/stm32f429_customer_a/Kconfig"
+    endif
+
+    if BOARD_STM32F429_LONGFENG
+        source "$(BOARD_DIR)/stm32f429_longfeng/Kconfig"
+    endif
+
+    if BOARD_STM32F103_AIRFRYER
+        source "$(BOARD_DIR)/stm32f103_airfryer/Kconfig"
+    endif
+
+endmenu
+
+    if BOARD_GD32E230_SMARTPLUG
+        source "$(BOARD_DIR)/gd32e230_smartplug/Kconfig"
+    endif
+
+    if BOARD_LPC824_TOOTHBRUSH
+        source "$(BOARD_DIR)/lpc824_toothbrush/Kconfig"
+    endif
+
+    if BOARD_TM4C123_MASSAGEGUN
+        source "$(BOARD_DIR)/tm4c123_massagegun/Kconfig"
+    endif
+
+    if BOARD_PSOC4_SMOKEDETECTOR
+        source "$(BOARD_DIR)/psoc4_smokedetector/Kconfig"
+    endif
+
+    if BOARD_ESP32S3_ROBOTVACUUM
+        source "$(BOARD_DIR)/esp32s3_robotvacuum/Kconfig"
+    endif
+
+    if BOARD_NRF52832_SMARTWATCH
+        source "$(BOARD_DIR)/nrf52832_smartwatch/Kconfig"
+    endif
+
+    if BOARD_M460_HUMIDIFIER
+        source "$(BOARD_DIR)/m460_humidifier/Kconfig"
+    endif
+

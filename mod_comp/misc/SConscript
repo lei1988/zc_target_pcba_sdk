@@ -1,0 +1,8 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+
+group = DefineGroup('mod_misc', src, depend=['ZC_MISC_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

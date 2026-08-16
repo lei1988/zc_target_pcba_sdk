@@ -213,7 +213,7 @@ def PrepareBuilding(env, root_directory, has_libcpu=False, remove_components = [
     # 暂时注释掉，不知道为什么要重新加载 zc_config.py，加载完毕后，环境变量全部没有了
     #utils.ReloadModule(zc_config) # update environment variables to zc_config.py
     
-    # 如果编译器前缀不为空，则更新 zc_config.py 中的 PREFIX 变量
+    # 如果编译器前缀不为空，则更新 zc_config.py 中的 PREFIX 变量 
     if exec_prefix:
         env['CC'] = zc_config.CC
         env['CXX'] = zc_config.CXX
@@ -792,25 +792,30 @@ def DoBuilding(target, objects):
     objects = one_list(objects)
 
     program = None
-    # check whether special buildlib option
+
+    # 获取 --buildlib 参数，如果存在，则只编译这个单一组件，并且不生成可执行文件。
+    # 注意：这条路径只打包"指定那一个 DefineGroup 自己的 src"，不会递归收集它
+    # 依赖的其他组（例如板级组依赖的驱动层、mod_comp 测试逻辑），只适合用来
+    # 单独编译某个自包含组件，不适合用来产出交付给客户的完整 SDK 静态库。
     lib_name = GetOption('buildlib')
-    if lib_name:
-        objects = [] # remove all of objects
-        # build library with special component
+    if lib_name:       # 判断是否存在 --buildlib 参数，如果存在，则只编译这个库，并且不生成可执行文件
+        objects = []   # remove all of objects
+        # 从 Projects 中找到这个库对应的组件，编译这个组件，并且生成库文件，库文件的名字由 GroupLibName 函数根据组件名字和环境变量来生成
         for Group in Projects:
             if Group['name'] == lib_name:
                 lib_name = GroupLibName(Group['name'], Env)
                 if not local_group(Group, objects):
+                    print(f"objects : {Env.Object(Group['src'])}")
                     objects = Env.Object(Group['src'])
 
                 program = Env.Library(lib_name, objects)
-
                 # add library copy action
                 Env.BuildLib(lib_name, program)
-
                 break
     else:
-        # generate build/compile_commands.json
+        # 没有 --buildlib 参数：正常收集全部已启用组件的 objects。
+        #
+        # 生成 build/compile_commands.json
         if GetOption('cdb') and utils.VerTuple(SCons.__version__) >= (4, 0, 0):
             Env.Tool("compilation_db")
             Env.CompilationDatabase('build/compile_commands.json')
@@ -824,7 +829,6 @@ def DoBuilding(target, objects):
                             objects.remove(obj)
 
         # re-add the source files to the objects
-
         objects_in_group = []
         for group in Projects:
             local_group(group, objects_in_group)
@@ -835,7 +839,21 @@ def DoBuilding(target, objects):
         objects = sorted(objects)
         objects.append(objects_in_group)
 
-        program = Env.Program(target, objects)
+        # 根据 Kconfig 里 "Generate Library File"（LIBRARY_FILE）开关决定最终
+        # 产物：勾选了则用这批已完整收集好的 objects（覆盖驱动层 + mod_comp
+        # 测试逻辑 + 板级代码，且 main.c/CMSIS 启动文件已经在各自 SConscript
+        # 里通过 GetDepend(['TARGET_EXEC_FILE']) 排除在外，不会混入库）打包成
+        # 静态库；否则按原逻辑链接成可执行文件。
+        #
+        # 此前 LIBRARY_FILE/LIBRARY_NAME/LIBRARY_TYPE 三个配置项在 zc_config.py
+        # 里已经被解析出来，但从未真正接到任何构建产物决策上，勾选那个开关
+        # 不会产生任何效果——是与 CPU/ARCH 死代码同一类"配置项存在但未接线"
+        # 的遗留问题，这里补上真正的接线。
+        if GetDepend(['LIBRARY_FILE']):
+            lib_name = zc_config.LIBRARY_NAME
+            program = Env.Library(os.path.join('build', lib_name), objects)
+        else:
+            program = Env.Program(os.path.join('build', target), objects)
 
     EndBuilding(target, program)
 
@@ -1035,11 +1053,16 @@ def GetVersion():
     prepcessor.process_contents(contents)
     def_ns = prepcessor.cpp_namespace
 
-    version = int([ch for ch in def_ns['ZC_VERSION_MAJOR'] if ch in '0123456789.'])
-    subversion = int([ch for ch in def_ns['ZC_VERSION_MINOR'] if ch in '0123456789.'])
+    def _ver_to_int(name):
+        # 宏值可能带引号或为空，提取数字部分；无数字时按 0 处理
+        digits = ''.join(ch for ch in str(def_ns.get(name, '')) if ch in '0123456789')
+        return int(digits) if digits else 0
+
+    version = _ver_to_int('ZC_VERSION_MAJOR')
+    subversion = _ver_to_int('ZC_VERSION_MINOR')
 
     if 'ZC_VERSION_PATCH' in def_ns:
-        revision = int([ch for ch in def_ns['ZC_VERSION_PATCH'] if ch in '0123456789.'])
+        revision = _ver_to_int('ZC_VERSION_PATCH')
         return '%d.%d.%d' % (version, subversion, revision)
 
     return '0.%d.%d' % (version, subversion)

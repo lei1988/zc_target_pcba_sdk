@@ -1,0 +1,6 @@
+menuconfig BSP_USING_TIMER
+     bool "Enable Timer Driver"
+     default n
+     help
+         "Select this option to enable Timer driver support."
+

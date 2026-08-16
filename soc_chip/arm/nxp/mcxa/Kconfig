@@ -1,0 +1,19 @@
+choice
+    prompt "MCXA SOC Chip select"
+    default MCXA_NOP
+
+    config MCXA_NOP
+        bool "MCXA_NOP"
+
+    config SOC_MCXA153
+        bool "MCXA153"
+
+    config SOC_MCXA153_ALT
+        bool "MCXA153 (alt)"
+endchoice
+
+if SOC_MCXA153 || SOC_MCXA153_ALT
+    config SOC_MCXA
+        bool
+        default y
+endif

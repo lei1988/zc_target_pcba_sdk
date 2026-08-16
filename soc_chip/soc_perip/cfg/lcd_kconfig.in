@@ -1,0 +1,5 @@
+menuconfig BSP_USING_LCD
+    bool "Enable LCD Driver"
+    default n
+    help
+        "Select this option to enable LCD driver support."

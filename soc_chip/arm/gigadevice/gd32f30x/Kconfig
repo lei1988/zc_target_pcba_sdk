@@ -1,0 +1,25 @@
+choice
+    prompt "GD32F30x SOC Chip select"
+    default GD32F30X_NOP
+
+    config GD32F30X_NOP
+        bool "GD32F30x_NOP"
+        help
+            "Select this option to build for GD32F30x devices."
+
+    config GD32F30X_CL
+        bool "GD32F30X_CL"
+        help
+            "Select this option to build for GD32F30X_CL devices."
+
+    config GD32F30X_HD
+        bool "GD32F30X_HD"
+        help
+            "Select this option to build for GD32F30X_HD devices."
+
+    config GD32F30X_XD
+        bool "GD32F30X_XD"
+        help
+            "Select this option to build for GD32F30X_XD devices."
+
+endchoice

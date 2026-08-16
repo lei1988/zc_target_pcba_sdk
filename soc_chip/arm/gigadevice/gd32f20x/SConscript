@@ -1,0 +1,79 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_GD32F20X']):
+
+    # 型号宏映射：gd32f20x.h 只识别 GD32F20X_CL 这一个类别宏（GD32F205/GD32F207
+    # 同属该类别，共用同一套 system/startup 文件），不识别具体型号名
+    if GetDepend(['GD32F205']) or GetDepend(['GD32F207']):
+        CPPDEFINES += ['GD32F20X_CL']
+
+    # CMSIS 源文件
+    cmsis_src_dir = cwd + '/cmsis/Source'
+    if os.path.isdir(cmsis_src_dir):
+        sys_file = cmsis_src_dir + '/system_gd32f20x.c'
+        if os.path.isfile(sys_file):
+            src += [sys_file]
+
+        startup_file = cmsis_src_dir + '/startup_gd32f20x_cl.s'
+        if os.path.isfile(startup_file):
+            src += [startup_file]
+
+    # GD32 标准外设库
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        if GetDepend(['BSP_USING_GPIO']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_gpio.c'):
+                src += [hal_src_dir + '/gd32f20x_gpio.c']
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_usart.c'):
+                src += [hal_src_dir + '/gd32f20x_usart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_spi.c'):
+                src += [hal_src_dir + '/gd32f20x_spi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_i2c.c'):
+                src += [hal_src_dir + '/gd32f20x_i2c.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_adc.c'):
+                src += [hal_src_dir + '/gd32f20x_adc.c']
+        if GetDepend(['BSP_USING_PWM']) or GetDepend(['BSP_USING_TIMER']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_timer.c'):
+                src += [hal_src_dir + '/gd32f20x_timer.c']
+        if GetDepend(['BSP_USING_CAN']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_can.c'):
+                src += [hal_src_dir + '/gd32f20x_can.c']
+        if GetDepend(['BSP_USING_DAC']):
+            if os.path.isfile(hal_src_dir + '/gd32f20x_dac.c'):
+                src += [hal_src_dir + '/gd32f20x_dac.c']
+
+    # 芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,
+    ]
+
+group = DefineGroup('gd32f20x', src,
+                    depend=['SOC_GD32F20X'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+
+Return('group')

@@ -1,0 +1,31 @@
+choice
+    prompt "Kinetis K SOC Chip select"
+    default KINETIS_K_NOP
+
+    config KINETIS_K_NOP
+        bool "Kinetis_K_NOP"
+
+    config SOC_MK64F12
+        bool "MK64F12"
+
+    config SOC_MK66F18
+        bool "MK66F18"
+
+    config SOC_MK22F12
+        bool "MK22F12"
+
+    config SOC_MK26F18
+        bool "MK26F18"
+
+    config SOC_MK80F15
+        bool "MK80F25615"
+
+    config SOC_MK82F15
+        bool "MK82F25615"
+endchoice
+
+if SOC_MK64F12 || SOC_MK66F18 || SOC_MK22F12 || SOC_MK26F18 || SOC_MK80F15 || SOC_MK82F15
+    config SOC_KINETIS_K
+        bool
+        default y
+endif

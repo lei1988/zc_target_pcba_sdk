@@ -1,0 +1,93 @@
+import os
+import zc_config
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+objs = []
+dirs = []   # 需要递归编译的子目录列表
+
+if GetDepend(['ARM_ARCH']):
+    if GetDepend(['ARM_ARCH_ST']):
+        if GetDepend(['SOC_STM8LXX']):
+            dirs += ['arm/st/stm8lxx']
+        elif GetDepend(['SOC_STM8SXX']):
+            dirs += ['arm/st/stm8sxx']
+        elif GetDepend(['SOC_STM8AFXX']):
+            dirs += ['arm/st/stm8afxx']
+        elif GetDepend(['SOC_STM8ALXX']):
+            dirs += ['arm/st/stm8alxx']
+        elif GetDepend(['SOC_STM32F1XX']):
+            dirs += ['arm/st/stm32f1xx']
+        elif GetDepend(['SOC_STM32F2XX']):
+            dirs += ['arm/st/stm32f2xx']
+        elif GetDepend(['SOC_STM32F3XX']):
+            dirs += ['arm/st/stm32f3xx']
+        elif GetDepend(['SOC_STM32F4XX']):
+            dirs += ['arm/st/stm32f4xx']
+        elif GetDepend(['SOC_STM32F7XX']):
+            dirs += ['arm/st/stm32f7xx']
+        elif GetDepend(['SOC_STM32HXXX']):
+            dirs += ['arm/st/stm32hxxx']
+    elif GetDepend(['ARM_ARCH_ALLWINNER']):
+        dirs += ['arm/allwinner']
+    elif GetDepend(['ARM_ARCH_GIGODEVICE']):
+        dirs += ['arm/gigadevice']
+    elif GetDepend(['ARM_ARCH_H_SUN']):
+        dirs += ['arm/h-sun']
+    elif GetDepend(['ARM_ARCH_HDSC']):
+        dirs += ['arm/hdsc']
+    elif GetDepend(['ARM_ARM_HISILICON']):
+        dirs += ['arm/hisilicon']
+    elif GetDepend(['ARM_ARCH_HOLTEK']):
+        dirs += ['arm/holtek']
+    elif GetDepend(['ARM_ARCH_INFINEON']):
+        dirs += ['arm/infineon']
+    elif GetDepend(['ARM_ARCH_MEDIATEK']):
+        dirs += ['arm/mediatek']
+    elif GetDepend(['ARM_ARCH_MICROCHIP']):
+        dirs += ['arm/microchip']
+    elif GetDepend(['ARM_ARCH_NORDIC']):
+        dirs += ['arm/nordic']
+    elif GetDepend(['ARM_ARCH_NUVOTON']):
+        dirs += ['arm/nuvoton']
+    elif GetDepend(['ARM_ARCH_NXP']):
+        dirs += ['arm/nxp']
+    elif GetDepend(['ARM_ARCH_QUALCOMM']):
+        dirs += ['arm/qualcomm']
+    elif GetDepend(['ARM_ARCH_RENESAS']):
+        dirs += ['arm/renesas']
+    elif GetDepend(['ARM_ARCH_Rockchip']):
+        dirs += ['arm/rockchip']
+    elif GetDepend(['ARM_ARCH_SILICON_LABS']):
+        dirs += ['arm/siliconlabs']
+    elif GetDepend(['ARM_ARCH_SONIX']):
+        dirs += ['arm/sonix']
+    elif GetDepend(['ARM_ARCH_STC']):
+        dirs += ['arm/stc']
+    elif GetDepend(['ARM_ARCH_TI']):
+        dirs += ['arm/ti']
+
+elif GetDepend(['XTENSA_ARCH']):
+    if GetDepend(['SOC_ESPRESSIF_XTENSA']):
+        dirs += ['xtensa/espressif']
+
+elif GetDepend(['RISCV_ARCH']):
+    if GetDepend(['SOC_ESPRESSIF_RISCV']):
+        dirs += ['risc-v/espressif']
+
+elif GetDepend(['MIPS_ARCH']):
+    pass  # MIPS 芯片目录待填充
+
+# 统一包含 soc_perip（外设接口层，所有芯片共用）
+dirs += ['soc_perip']
+
+for d in dirs:
+    path = os.path.join(cwd, d)
+    if os.path.isfile(os.path.join(path, 'SConscript')):
+        objs = objs + SConscript(os.path.join(d, 'SConscript'))
+    else:
+        print('WARNING: chip dir "%s" is selected but has no SConscript, skipped.' % d)
+
+Return('objs')

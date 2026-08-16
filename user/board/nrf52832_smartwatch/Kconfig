@@ -1,0 +1,6 @@
+# 智能手表 nRF52832 板级配置
+config BOARD_NRF52832_SMARTWATCH_INFO
+    bool
+    default y
+    help
+        "智能手表板级配置：nRF52832（Nordic），组件与引脚见 board_config.h。"

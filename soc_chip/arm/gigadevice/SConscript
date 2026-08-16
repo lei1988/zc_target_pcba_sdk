@@ -1,0 +1,43 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+objs = []
+dirs = []
+if GetDepend(['SOC_GD32C10X']):
+    dirs += ['gd32c10x']
+if GetDepend(['SOC_GD32E10X']):
+    dirs += ['gd32e10x']
+if GetDepend(['SOC_GD32E23X']):
+    dirs += ['gd32e23x']
+if GetDepend(['SOC_GD32E50X']):
+    dirs += ['gd32e50x']
+if GetDepend(['SOC_GD32F10X']):
+    dirs += ['gd32f10x']
+if GetDepend(['SOC_GD32F1X0']):
+    dirs += ['gd32f1x0']
+if GetDepend(['SOC_GD32F20X']):
+    dirs += ['gd32f20x']
+if GetDepend(['SOC_GD32F30X']):
+    dirs += ['gd32f30x']
+if GetDepend(['SOC_GD32F3XX']):
+    dirs += ['gd32f3xx']
+if GetDepend(['SOC_GD32F403']):
+    dirs += ['gd32f403']
+if GetDepend(['SOC_GD32F4XX']):
+    dirs += ['gd32f4xx']
+if GetDepend(['SOC_GD32L23X']):
+    dirs += ['gd32l23x']
+if GetDepend(['SOC_GD32VF10X']):
+    dirs += ['gd32vf10x']
+if GetDepend(['SOC_GD32W51X']):
+    dirs += ['gd32w51x']
+
+for d in dirs:
+    path = os.path.join(cwd, d)
+    if os.path.isfile(os.path.join(path, 'SConscript')):
+        objs = objs + SConscript(os.path.join(d, 'SConscript'))
+
+Return('objs')

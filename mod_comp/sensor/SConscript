@@ -1,0 +1,23 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_3D_TOF_COMP_EN']):   src += ['zc_3d_tof_comp.c']
+if GetDepend(['ZC_TOF_COMP_EN']):   src += ['zc_tof_comp.c']
+if GetDepend(['ZC_PIR_COMP_EN']):   src += ['zc_pir_comp.c']
+if GetDepend(['ZC_RADAR_COMP_EN']):   src += ['zc_radar_comp.c']
+if GetDepend(['ZC_LIGHT_COMP_EN']):   src += ['zc_light_comp.c']
+if GetDepend(['ZC_IMU_COMP_EN']):   src += ['zc_imu_comp.c']
+if GetDepend(['ZC_PPG_COMP_EN']):   src += ['zc_ppg_comp.c']
+if GetDepend(['ZC_TEMP_COMP_EN']):   src += ['zc_temp_comp.c']
+if GetDepend(['ZC_ECG_COMP_EN']):   src += ['zc_ecg_comp.c']
+if GetDepend(['ZC_BAROMETER_COMP_EN']):   src += ['zc_barometer_comp.c']
+if GetDepend(['ZC_PROXIMITY_COMP_EN']):   src += ['zc_proximity_comp.c']
+if GetDepend(['ZC_HALL_COMP_EN']):   src += ['zc_hall_comp.c']
+if GetDepend(['ZC_LIDAR_COMP_EN']):   src += ['zc_lidar_comp.c']
+if GetDepend(['ZC_AQ_COMP_EN']):   src += ['zc_aq_comp.c']
+if GetDepend(['ZC_TORQUE_COMP_EN']):   src += ['zc_torque_comp.c']
+
+group = DefineGroup('mod_sensor', src, depend=['ZC_SENSOR_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

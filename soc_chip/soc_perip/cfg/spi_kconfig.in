@@ -1,0 +1,197 @@
+menuconfig BSP_USING_SPI
+    bool "Enable SPI Driver"
+    default n
+    help
+        "Select this option to enable SPI driver support."
+    
+    if BSP_USING_SPI
+        menuconfig BSP_USING_SPI0
+            bool "Enable SPI0"
+            default n
+            help
+                "Select this option to enable SPI0 support."
+            
+            if BSP_USING_SPI0
+                config BSP_USING_SPI0_MODE
+                    int "SPI0 Mode"
+                    default 0
+                    help
+                        "Set the mode for SPI0 communication (0-3)."
+
+                config BSP_USING_SPI0_FREQUENCY
+                    int "SPI0 Frequency"
+                    default 1000000
+                    help
+                        "Set the frequency for SPI0 communication in Hz."
+                
+                config BSP_USING_SPI0_DATA_WIDTH
+                    int "SPI0 Data Width"
+                    default 8
+                    help
+                        "Set the data width for SPI0 communication (8, 16, or 32 bits)."
+
+                config BSP_USING_SPI0_TX_DMA
+                    bool "Enable SPI0 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI0."
+
+                config BSP_USING_SPI0_RX_DMA
+                    bool "Enable SPI0 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI0."
+            endif
+
+        menuconfig BSP_USING_SPI1
+            bool "Enable SPI1"
+            default n
+            help
+                "Select this option to enable SPI1 support."
+            
+            if BSP_USING_SPI1
+                config BSP_USING_SPI1_MODE
+                    int "SPI1 Mode"
+                    default 0
+                    help
+                        "Set the mode for SPI1 communication (0-3)."
+
+                config BSP_USING_SPI1_FREQUENCY
+                    int "SPI1 Frequency"
+                    default 1000000
+                    help
+                        "Set the frequency for SPI1 communication in Hz."
+                
+                config BSP_USING_SPI1_DATA_WIDTH
+                    int "SPI1 Data Width"
+                    default 8
+                    help
+                        "Set the data width for SPI1 communication (8, 16, or 32 bits)."
+
+                config BSP_USING_SPI1_TX_DMA
+                    bool "Enable SPI1 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI1."
+
+                config BSP_USING_SPI1_RX_DMA
+                    bool "Enable SPI1 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI1."
+            endif
+
+        menuconfig BSP_USING_SPI2
+            bool "Enable SPI2"
+            default n
+            help
+                "Select this option to enable SPI2 support."
+            
+            if BSP_USING_SPI2
+                config BSP_USING_SPI2_MODE
+                    int "SPI2 Mode"
+                    default 0
+                    help
+                        "Set the mode for SPI2 communication (0-3)."
+
+                config BSP_USING_SPI2_FREQUENCY
+                    int "SPI2 Frequency"
+                    default 1000000
+                    help
+                        "Set the frequency for SPI2 communication in Hz."
+                
+                config BSP_USING_SPI2_DATA_WIDTH
+                    int "SPI2 Data Width"
+                    default 8
+                    help
+                        "Set the data width for SPI2 communication (8, 16, or 32 bits)."
+
+                config BSP_USING_SPI2_TX_DMA
+                    bool "Enable SPI2 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI2."
+
+                config BSP_USING_SPI2_RX_DMA
+                    bool "Enable SPI2 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI2."
+            endif
+
+        menuconfig BSP_USING_SPI3
+            bool "Enable SPI3"
+            default n
+            help
+                "Select this option to enable SPI3 support."
+            
+            if BSP_USING_SPI3
+                config BSP_USING_SPI3_MODE
+                    int "SPI3 Mode"
+                    default 0
+                    help
+                        "Set the mode for SPI3 communication (0-3)."
+
+                config BSP_USING_SPI3_FREQUENCY
+                    int "SPI3 Frequency"
+                    default 1000000
+                    help
+                        "Set the frequency for SPI3 communication in Hz."
+                
+                config BSP_USING_SPI3_DATA_WIDTH
+                    int "SPI3 Data Width"
+                    default 8
+                    help
+                        "Set the data width for SPI3 communication (8, 16, or 32 bits)."
+
+                config BSP_USING_SPI3_TX_DMA
+                    bool "Enable SPI3 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI3."
+
+                config BSP_USING_SPI3_RX_DMA
+                    bool "Enable SPI3 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI3."
+            endif
+
+        menuconfig BSP_USING_SPI4
+            bool "Enable SPI4"
+            default n
+            help
+                "Select this option to enable SPI4 support."
+            
+            if BSP_USING_SPI4
+                config BSP_USING_SPI4_MODE
+                    int "SPI4 Mode"
+                    default 0
+                    help
+                        "Set the mode for SPI4 communication (0-3)."
+
+                config BSP_USING_SPI4_FREQUENCY
+                    int "SPI4 Frequency"
+                    default 1000000
+                    help
+                        "Set the frequency for SPI4 communication in Hz."
+                
+                config BSP_USING_SPI4_DATA_WIDTH
+                    int "SPI4 Data Width"
+                    default 8
+                    help
+                        "Set the data width for SPI4 communication (8, 16, or 32 bits)."
+
+                config BSP_USING_SPI4_TX_DMA
+                    bool "Enable SPI4 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI4."
+
+                config BSP_USING_SPI4_RX_DMA
+                    bool "Enable SPI4 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable DMA support for SPI4."
+            endif
+    endif

@@ -1,0 +1,17 @@
+choice
+    prompt "Kinetis E SOC Chip select"
+    default KINETIS_E_NOP
+    config KINETIS_E_NOP
+        bool "Kinetis_E_NOP"
+    config SOC_MKE14Z7
+        bool "MKE14Z7"
+    config SOC_MKE16Z4
+        bool "MKE16Z4"
+    config SOC_MKE18F16
+        bool "MKE18F16"
+endchoice
+if SOC_MKE14Z7 || SOC_MKE16Z4 || SOC_MKE18F16
+    config SOC_KINETIS_E
+        bool
+        default y
+endif

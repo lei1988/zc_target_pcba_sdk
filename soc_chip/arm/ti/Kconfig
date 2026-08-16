@@ -1,0 +1,16 @@
+TI_SOC_DIR := $(SOC_CHIP_DIR)/arm/ti
+
+choice
+    prompt "TI SOC Chip select"
+    default SOC_TM4C12X
+
+    menuconfig SOC_TM4C12X
+        bool "TM4C12x"
+        help
+            "Select this option to build for TM4C12x devices."
+
+        if SOC_TM4C12X
+            source "$(TI_SOC_DIR)/tm4c12x/Kconfig"
+        endif
+
+endchoice

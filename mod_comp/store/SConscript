@@ -1,0 +1,14 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_EEPROM_COMP_EN']):   src += ['zc_eeprom_comp.c']
+if GetDepend(['ZC_EMMC_COMP_EN']):   src += ['zc_emmc_comp.c']
+if GetDepend(['ZC_NAND_FLASH_COMP_EN']):   src += ['zc_nand_flash_comp.c']
+if GetDepend(['ZC_NOR_FLASH_COMP_EN']):   src += ['zc_nor_flash_comp.c']
+if GetDepend(['ZC_SD_CARD_COMP_EN']):   src += ['zc_sd_card_comp.c']
+if GetDepend(['ZC_SOC_FLASH_COMP_EN']):   src += ['zc_soc_flash_comp.c']
+
+group = DefineGroup('mod_store', src, depend=['ZC_STORE_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

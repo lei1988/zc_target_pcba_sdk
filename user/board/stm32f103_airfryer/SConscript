@@ -1,0 +1,25 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd = GetCurrentDir()
+src = ['board.c']
+
+if GetDepend(['ZC_HEATER_COMP_EN']) or GetDepend(['ZC_FAN_MOTOR_COMP_EN']) or \
+   GetDepend(['ZC_TEMP_COMP_EN']) or GetDepend(['ZC_BUZZER_COMP_EN']) or \
+   GetDepend(['ZC_BUTTON_COMP_EN']):
+    src += ['board_app.c', 'board_self_test.c']
+
+CPPPATH = [
+    cwd,
+    ZCC_ROOT + '/soc_chip/soc_perip/include',
+    ZCC_ROOT + '/soc_chip/arm/st/stm32f1xx',
+    ZCC_ROOT + '/soc_chip/arm/st/stm32f1xx/hal/Inc',
+    ZCC_ROOT + '/soc_chip/arm/st/stm32f1xx/cmsis/Include',
+    ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+]
+
+group = DefineGroup('board_stm32f103_airfryer', src,
+                    depend=['BOARD_STM32F103_AIRFRYER'], CPPPATH=CPPPATH)
+Return('group')

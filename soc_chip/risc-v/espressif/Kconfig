@@ -1,0 +1,42 @@
+ESPRESSIF_RISCV_SOC_DIR := $(SOC_CHIP_DIR)/risc-v/espressif
+
+choice
+    prompt "Espressif RISC-V SOC Chip select"
+    default SOC_ESP32C3
+
+    config SOC_ESP32C2
+        bool "ESP32-C2 (RISC-V)"
+
+    config SOC_ESP32C3
+        bool "ESP32-C3 (RISC-V)"
+
+    config SOC_ESP32C5
+        bool "ESP32-C5 (RISC-V)"
+
+    config SOC_ESP32C6
+        bool "ESP32-C6 (RISC-V)"
+
+    config SOC_ESP32H2
+        bool "ESP32-H2 (RISC-V)"
+
+    config SOC_ESP32P4
+        bool "ESP32-P4 (RISC-V)"
+
+endchoice
+
+if SOC_ESP32C2 || SOC_ESP32C3 || SOC_ESP32C5 || SOC_ESP32C6 || SOC_ESP32H2 || SOC_ESP32P4
+    config SOC_ESPRESSIF_RISCV
+        bool
+        default y
+
+    config SOC_ESPRESSIF_RISCV_FAMILY
+        string
+        default "esp32c2" if SOC_ESP32C2
+        default "esp32c3" if SOC_ESP32C3
+        default "esp32c5" if SOC_ESP32C5
+        default "esp32c6" if SOC_ESP32C6
+        default "esp32h2" if SOC_ESP32H2
+        default "esp32p4" if SOC_ESP32P4
+
+    source "$(ESPRESSIF_RISCV_SOC_DIR)/esp32c3/Kconfig"
+endif

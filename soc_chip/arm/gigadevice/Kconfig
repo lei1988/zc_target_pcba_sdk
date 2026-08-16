@@ -1,0 +1,133 @@
+GIGADEVICE_SOC_DIR := $(SOC_CHIP_DIR)/arm/gigadevice
+
+choice
+    prompt "GigaDevice SOC Chip select"
+    default SOC_GD32F3XX
+
+    menuconfig SOC_GD32C10X
+        bool "GD32C10x (Cortex-M4)"
+        help
+            "Select this option to build for GD32C10x devices."
+
+        if SOC_GD32C10X
+            source "$(GIGADEVICE_SOC_DIR)/gd32c10x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32E10X
+        bool "GD32E10x (Cortex-M4)"
+        help
+            "Select this option to build for GD32E10x devices."
+
+        if SOC_GD32E10X
+            source "$(GIGADEVICE_SOC_DIR)/gd32e10x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32E23X
+        bool "GD32E23x (Cortex-M23)"
+        help
+            "Select this option to build for GD32E23x devices."
+
+        if SOC_GD32E23X
+            source "$(GIGADEVICE_SOC_DIR)/gd32e23x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32E50X
+        bool "GD32E50x (Cortex-M4)"
+        help
+            "Select this option to build for GD32E50x devices."
+
+        if SOC_GD32E50X
+            source "$(GIGADEVICE_SOC_DIR)/gd32e50x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32F10X
+        bool "GD32F10x (Cortex-M3)"
+        help
+            "Select this option to build for GD32F10x devices."
+
+        if SOC_GD32F10X
+            source "$(GIGADEVICE_SOC_DIR)/gd32f10x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32F1X0
+        bool "GD32F1x0 (Cortex-M3)"
+        help
+            "Select this option to build for GD32F1x0 devices."
+
+        if SOC_GD32F1X0
+            source "$(GIGADEVICE_SOC_DIR)/gd32f1x0/Kconfig"
+        endif
+
+    menuconfig SOC_GD32F20X
+        bool "GD32F20x (Cortex-M3)"
+        help
+            "Select this option to build for GD32F20x devices."
+
+        if SOC_GD32F20X
+            source "$(GIGADEVICE_SOC_DIR)/gd32f20x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32F30X
+        bool "GD32F30x (Cortex-M4)"
+        help
+            "Select this option to build for GD32F30x devices."
+
+        if SOC_GD32F30X
+            source "$(GIGADEVICE_SOC_DIR)/gd32f30x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32F3XX
+        bool "GD32F3xx (Cortex-M4)"
+        help
+            "Select this option to build for GD32F3xx devices."
+
+        if SOC_GD32F3XX
+            source "$(GIGADEVICE_SOC_DIR)/gd32f3xx/Kconfig"
+        endif
+
+    menuconfig SOC_GD32F403
+        bool "GD32F403 (Cortex-M4)"
+        help
+            "Select this option to build for GD32F403 devices."
+
+        if SOC_GD32F403
+            source "$(GIGADEVICE_SOC_DIR)/gd32f403/Kconfig"
+        endif
+
+    menuconfig SOC_GD32F4XX
+        bool "GD32F4xx (Cortex-M4)"
+        help
+            "Select this option to build for GD32F4xx devices."
+
+        if SOC_GD32F4XX
+            source "$(GIGADEVICE_SOC_DIR)/gd32f4xx/Kconfig"
+        endif
+
+    menuconfig SOC_GD32L23X
+        bool "GD32L23x (Cortex-M23)"
+        help
+            "Select this option to build for GD32L23x devices."
+
+        if SOC_GD32L23X
+            source "$(GIGADEVICE_SOC_DIR)/gd32l23x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32VF10X
+        bool "GD32VF10x (RISC-V)"
+        help
+            "Select this option to build for GD32VF10x devices."
+
+        if SOC_GD32VF10X
+            source "$(GIGADEVICE_SOC_DIR)/gd32vf10x/Kconfig"
+        endif
+
+    menuconfig SOC_GD32W51X
+        bool "GD32W51x (Cortex-M33)"
+        help
+            "Select this option to build for GD32W51x devices."
+
+        if SOC_GD32W51X
+            source "$(GIGADEVICE_SOC_DIR)/gd32w51x/Kconfig"
+        endif
+
+endchoice

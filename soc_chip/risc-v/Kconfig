@@ -1,0 +1,3 @@
+RISCV_SOC_DIR := $(SOC_CHIP_DIR)/risc-v
+
+source "$(RISCV_SOC_DIR)/espressif/Kconfig"

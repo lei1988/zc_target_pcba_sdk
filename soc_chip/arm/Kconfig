@@ -1,0 +1,26 @@
+
+ARM_ARCH_DIR := $(SOC_CHIP_DIR)/arm
+
+menu "ARM Arch Select"
+    osource "$(ARM_ARCH_DIR)/arch/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Allwinner/Kconfig"
+    osource "$(ARM_ARCH_DIR)/GigaDevice/Kconfig"
+    osource "$(ARM_ARCH_DIR)/h-sun/Kconfig"
+    osource "$(ARM_ARCH_DIR)/hdsc/Kconfig"
+    osource "$(ARM_ARCH_DIR)/HiSilicon/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Holtek/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Infineon/Kconfig"
+    osource "$(ARM_ARCH_DIR)/MediaTek/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Microchip/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Nordic/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Nuvoton/Kconfig"
+    osource "$(ARM_ARCH_DIR)/nxp/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Qualcomm/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Renesas/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Rockchip/Kconfig"
+    osource "$(ARM_ARCH_DIR)/SiliconLabs/Kconfig"
+    osource "$(ARM_ARCH_DIR)/Sonix/Kconfig"
+    osource "$(ARM_ARCH_DIR)/st/Kconfig"
+    osource "$(ARM_ARCH_DIR)/stc/Kconfig"
+    osource "$(ARM_ARCH_DIR)/ti/Kconfig"
+endmenu

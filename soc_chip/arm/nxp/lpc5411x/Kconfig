@@ -1,0 +1,15 @@
+choice
+    prompt "LPC5411x SOC Chip select"
+    default SOC_LPC54114
+
+    config SOC_LPC54113
+        bool "LPC54113"
+        help
+            "Select this option to build for LPC54113 devices (Cortex-M4)."
+
+    config SOC_LPC54114
+        bool "LPC54114"
+        help
+            "Select this option to build for LPC54114 devices (Cortex-M4)."
+
+endchoice

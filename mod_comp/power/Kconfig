@@ -1,0 +1,38 @@
+menuconfig ZC_POWER_CLASS_EN
+    bool "Enable 电源 class"
+    default n
+    help
+      "电源 类外设测试组件"
+
+if ZC_POWER_CLASS_EN
+config ZC_BATTERY_COMP_EN
+    bool "Enable 电池电量计/充放电 (zc_battery_comp)"
+    default n
+    help
+      "电池电量计/充放电，接口：I2C"
+
+config ZC_WIRELESS_CHARGE_COMP_EN
+    bool "Enable 无线充电 (zc_wireless_charge_comp)"
+    default n
+    help
+      "无线充电，接口：PWM"
+
+config ZC_METER_COMP_EN
+    bool "Enable 电能计量 (zc_meter_comp)"
+    default n
+    help
+      "电能计量，接口：UART"
+
+config ZC_INVERTER_COMP_EN
+    bool "Enable 逆变器 (zc_inverter_comp)"
+    default n
+    help
+      "逆变器，接口：PWM"
+
+config ZC_USBPD_COMP_EN
+    bool "Enable USB-PD快充 (zc_usbpd_comp)"
+    default n
+    help
+      "USB-PD快充，接口：USB"
+
+endif

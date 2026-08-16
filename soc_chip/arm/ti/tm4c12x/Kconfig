@@ -1,0 +1,115 @@
+choice
+    prompt "TM4C12x SOC Chip select"
+    default TM4C12X_NOP
+
+    config TM4C12X_NOP
+        bool "TM4C12x_NOP"
+        help
+            "Select this option to build for TM4C12x devices."
+
+    config TM4C1230x
+        bool "TM4C1230x"
+        help
+            "Select this option to build for TM4C1230x devices."
+
+    config TM4C1231x
+        bool "TM4C1231x"
+        help
+            "Select this option to build for TM4C1231x devices."
+
+    config TM4C1232x
+        bool "TM4C1232x"
+        help
+            "Select this option to build for TM4C1232x devices."
+
+    config TM4C1233x
+        bool "TM4C1233x"
+        help
+            "Select this option to build for TM4C1233x devices."
+
+    config TM4C1236x
+        bool "TM4C1236x"
+        help
+            "Select this option to build for TM4C1236x devices."
+
+    config TM4C1237x
+        bool "TM4C1237x"
+        help
+            "Select this option to build for TM4C1237x devices."
+
+    config TM4C123Ax
+        bool "TM4C123Ax"
+        help
+            "Select this option to build for TM4C123Ax devices."
+
+    config TM4C123Bx
+        bool "TM4C123Bx"
+        help
+            "Select this option to build for TM4C123Bx devices."
+
+    config TM4C123Fx
+        bool "TM4C123Fx"
+        help
+            "Select this option to build for TM4C123Fx devices."
+
+    config TM4C123Gx
+        bool "TM4C123Gx"
+        help
+            "Select this option to build for TM4C123Gx devices."
+
+    config TM4C1290x
+        bool "TM4C1290x"
+        help
+            "Select this option to build for TM4C1290x devices."
+
+    config TM4C1292x
+        bool "TM4C1292x"
+        help
+            "Select this option to build for TM4C1292x devices."
+
+    config TM4C1294x
+        bool "TM4C1294x"
+        help
+            "Select this option to build for TM4C1294x devices."
+
+    config TM4C1297x
+        bool "TM4C1297x"
+        help
+            "Select this option to build for TM4C1297x devices."
+
+    config TM4C1299x
+        bool "TM4C1299x"
+        help
+            "Select this option to build for TM4C1299x devices."
+
+    config TM4C129CN
+        bool "TM4C129CN"
+        help
+            "Select this option to build for TM4C129CN devices."
+
+    config TM4C129DN
+        bool "TM4C129DN"
+        help
+            "Select this option to build for TM4C129DN devices."
+
+    config TM4C129EN
+        bool "TM4C129EN"
+        help
+            "Select this option to build for TM4C129EN devices."
+
+    config TM4C129NC
+        bool "TM4C129NC"
+        help
+            "Select this option to build for TM4C129NC devices."
+
+    config TM4C129XNC
+        bool "TM4C129XNC"
+        help
+            "Select this option to build for TM4C129XNC devices."
+
+    config TM4C129Lx
+        bool "TM4C129Lx"
+        help
+            "Select this option to build for TM4C129Lx devices."
+
+endchoice

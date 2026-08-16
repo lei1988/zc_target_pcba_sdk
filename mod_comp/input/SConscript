@@ -1,0 +1,11 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_BUTTON_COMP_EN']):   src += ['zc_button_comp.c']
+if GetDepend(['ZC_FINGERPRINT_COMP_EN']):   src += ['zc_fingerprint_comp.c']
+if GetDepend(['ZC_IR_COMP_EN']):   src += ['zc_ir_comp.c']
+
+group = DefineGroup('mod_input', src, depend=['ZC_INPUT_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

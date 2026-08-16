@@ -4,15 +4,23 @@ import os
 
 cwd = GetCurrentDir()
 CPPPATH = [cwd]
-src = Split("""
-main.c
-""")
+# 此前这里是空字符串，main.c 从未被真正编译进任何构建目标，链接期报
+# "undefined reference to main" 就是这个遗留 bug 的直接表现，这里补上。
+#
+# main.c 只应该出现在本机自测可执行文件（TARGET_EXEC_FILE）里；交付给客户
+# 的静态库（LIBRARY_FILE）绝不能带自己的 main()——客户工程本来就有自己的
+# main()，两边都定义会在客户那边直接报重复符号。
+src = []
+if GetDepend(['TARGET_EXEC_FILE']):
+    src += ['main.c']
 
 inc = [os.path.join(cwd, '..', 'include')]
 CPPPATH += inc
 
+# 定义构建组，依赖于当前目录下的 SConscript 文件
 group = DefineGroup('user', src, depend = [''], CPPPATH = CPPPATH)
 
+# 遍历当前目录下的所有子目录，如果子目录下有 SConscript 文件，则将其加入到构建组中
 list = os.listdir(cwd)
 for item in list:
     if os.path.isfile(os.path.join(cwd, item, 'SConscript')):

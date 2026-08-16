@@ -19,3 +19,16 @@
 | 15   | SiliconLabs | 芯科科技（美国）           | https://www.silabs.com                       |
 | 16   | Nordic      | 诺迪克半导体（挪威）       | https://www.nordicsemi.cn                    |
 | 17   | Nxp         | 恩智浦半导体（美国）       | https://www.nxp.com.cn                       |
+| 18   | Microchip   | 微芯科技（美国）           | https://www.microchip.com.cn                 |
+| 19   | Renesas     | 瑞萨电子（日本）           | https://www.renesas.cn                       |
+| 20   | Infineon    | 英飞凌科技（德国）         | https://www.infineon.com/cms/cn              |
+| 21   | Espressif   | 乐鑫科技（中国）           | https://www.espressif.com.cn                 |
+| 22   | WCH         | 南京沁恒微电子（中国）     | https://www.wch.cn                           |
+| 23   | Artery      | 雅特力科技（台湾）         | https://www.arterytek.com/cn                 |
+| 24   | MindMotion  | 灵动微电子（中国）         | https://www.mindmotion.com.cn                |
+| 25   | Geehy       | 极海半导体（中国）         | https://www.geehy.com                        |
+| 26   | Ingenic     | 矽恩微/君正半导体（中国）  | https://www.ingenic.com.cn                   |
+| 27   | Bouffalo    | 博流智能（中国）           | https://www.bouffalolab.com                  |
+| 28   | Amlogic     | 晶晨半导体（中国）         | https://www.amlogic.com                      |
+| 29   | Realtek     | 瑞昱半导体（台湾）         | https://www.realtek.com/zh                   |
+| 30   | Marvell     | 美满电子科技（美国）       | https://www.marvell.com                      |

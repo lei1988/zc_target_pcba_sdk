@@ -1,11 +1,152 @@
-
-SOC_CHIP_DIR := $(ZC_DIR)/soc_chip
+SOC_CHIP_DIR = $(ZC_DIR)/soc_chip
 
 menu "Soc Chip Select"
-    osource "$(SOC_CHIP_DIR)/arch/Kconfig"
-    
 
-    osource "$(SOC_CHIP_DIR)/Allwinner/Kconfig"
-    osource "$(SOC_CHIP_DIR)/st/Kconfig"
+    config NOT_SOC_CHIP
+        bool "not soc chip arch"
+        default n
+        help
+          Enable to select an operating system.  
+
+    # 选择芯片架构
+    choice
+        prompt "ARM Arch Selection"
+        depends on NOT_SOC_CHIP
+        default ARM_ARCH
+
+        menuconfig ARM_ARCH
+            bool "Arm Architecture series"
+            help
+              Select "This arm Architecture soc series".
+
+            if ARM_ARCH
+                
+                config ARM_ARCH_ST
+                    bool "ST Microelectronics"
+                    help
+                        Select "This option to select st microelectronics soc series".
+
+                    if ARM_ARCH_ST
+                        source "$(SOC_CHIP_DIR)/arm/st/Kconfig"
+                    endif
+
+                config ARM_ARCH_GIGODEVICE
+                    bool "GigaDevice"
+                    default n
+                    help
+                    Select "This option to select GigaDevice soc series".
+
+                    if ARM_ARCH_GIGODEVICE
+                        source "$(SOC_CHIP_DIR)/arm/gigadevice/Kconfig"
+                    endif
+
+                
+                
+                
+                
+                
+                config ARM_ARCH_NORDIC
+                    bool "Nordic Semiconductor"
+                    default n
+                    help
+                    Select "This option to select Nordic Semiconductor soc series".
+
+                    if ARM_ARCH_NORDIC
+                        source "$(SOC_CHIP_DIR)/arm/nordic/Kconfig"
+                    endif
+
+                config ARM_ARCH_INFINEON
+                    bool "Infineon"
+                    default n
+                    help
+                    Select "This option to select Infineon soc series".
+
+                    if ARM_ARCH_INFINEON
+                        source "$(SOC_CHIP_DIR)/arm/infineon/Kconfig"
+                    endif
+
+                
+                config ARM_ARCH_NUVOTON
+                    bool "Nuvoton"
+                    default n
+                    help
+                    Select "This option to select Nuvoton soc series".
+
+                    if ARM_ARCH_NUVOTON
+                        source "$(SOC_CHIP_DIR)/arm/nuvoton/Kconfig"
+                    endif
+
+                config ARM_ARCH_NXP
+                    bool "NXP"
+                    default n
+                    help
+                    Select "This option to select NXP soc series".
+
+                    if ARM_ARCH_NXP
+                        source "$(SOC_CHIP_DIR)/arm/nxp/Kconfig"
+                    endif
+
+                
+                
+                
+                                    
+                                
+                
+                config ARM_ARCH_TI
+                    bool "Texas Instruments"
+                    default n
+                    help
+                    Select "This option to select Texas Instruments soc series". 
+
+                    if ARM_ARCH_TI
+                        source "$(SOC_CHIP_DIR)/arm/ti/Kconfig"
+                    endif
+            endif
+
+        menuconfig XTENSA_ARCH
+            bool "Xtensa Architecture series"
+            help
+              Select "This Xtensa Architecture soc series".
+
+            if XTENSA_ARCH
+                source "$(SOC_CHIP_DIR)/xtensa/Kconfig"
+            endif
+
+        menuconfig RISCV_ARCH
+            bool "Riscv Architecture series"
+            help
+              Select "This riscv Architecture soc series".
+
+            if RISCV_ARCH
+                source "$(SOC_CHIP_DIR)/risc-v/Kconfig"
+            endif
+
+    endchoice
+
+    # 选择芯片外设驱动
+    if ARM_ARCH || XTENSA_ARCH || RISCV_ARCH
+        menuconfig SOC_ONCHIP_PERIPHERAL_DRIVER
+            bool "On-chip Peripheral Driver"
+            default y
+            help
+             "Select this option to build the"
+        
+            if SOC_ONCHIP_PERIPHERAL_DRIVER
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/adc_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/can_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/dac_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/gpio_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/i2c_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/i2s_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/lcd_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/pwm_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/sdio_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/spi_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/timer_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/uart_kconfig.in"
+                source "$(SOC_CHIP_DIR)/soc_perip/cfg/usb_kconfig.in"
+            endif
+    endif
 
 endmenu
+

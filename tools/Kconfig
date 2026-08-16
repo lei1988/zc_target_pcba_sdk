@@ -2,7 +2,7 @@
 menu "Develop tools select"
 
   choice
-    prompt "Build Toools Select"
+    prompt "Build Tools Select"
     default TOOLCHAIN_NONE
 
     config TOOLCHAIN_NONE

@@ -1,0 +1,24 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd = GetCurrentDir()
+src = ['board.c']
+
+if GetDepend(['ZC_BL_MOTOR_COMP_EN']) or GetDepend(['ZC_LIGHT_COMP_EN']):
+    src += ['board_app.c']
+
+CPPPATH = [
+    cwd,
+    ZCC_ROOT + '/soc_chip/soc_perip/include',
+    ZCC_ROOT + '/soc_chip/arm/st/stm32f4xx',
+    ZCC_ROOT + '/soc_chip/arm/st/stm32f4xx/hal/Inc',
+    ZCC_ROOT + '/soc_chip/arm/st/stm32f4xx/cmsis/Include',
+    ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+]
+
+group = DefineGroup('board_stm32f429_customer_a', src,
+                    depend=['BOARD_STM32F429_CUSTOMER_A'],
+                    CPPPATH=CPPPATH)
+Return('group')

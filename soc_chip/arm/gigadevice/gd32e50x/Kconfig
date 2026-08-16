@@ -1,0 +1,35 @@
+choice
+    prompt "GD32E50x SOC Chip select"
+    default GD32E50X_NOP
+
+    config GD32E50X_NOP
+        bool "GD32E50x_NOP"
+        help
+            "Select this option to build for GD32E50x devices."
+
+    config GD32E50X_HD
+        bool "GD32E50X_HD"
+        help
+            "Select this option to build for GD32E50X_HD devices."
+
+    config GD32E50X_XD
+        bool "GD32E50X_XD"
+        help
+            "Select this option to build for GD32E50X_XD devices."
+
+    config GD32E50X_CL
+        bool "GD32E50X_CL"
+        help
+            "Select this option to build for GD32E50X_CL devices."
+
+    config GD32E508
+        bool "GD32E508"
+        help
+            "Select this option to build for GD32E508 devices."
+
+    config GD32EPRT
+        bool "GD32EPRT"
+        help
+            "Select this option to build for GD32EPRT devices."
+
+endchoice

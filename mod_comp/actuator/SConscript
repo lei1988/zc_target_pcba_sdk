@@ -1,0 +1,11 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_LED_COMP_EN']):   src += ['zc_led_comp.c']
+if GetDepend(['ZC_HEATER_COMP_EN']):   src += ['zc_heater_comp.c']
+if GetDepend(['ZC_TRIAC_COMP_EN']):   src += ['zc_triac_comp.c']
+
+group = DefineGroup('mod_actuator', src, depend=['ZC_ACTUATOR_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

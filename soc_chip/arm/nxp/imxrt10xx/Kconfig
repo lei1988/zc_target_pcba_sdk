@@ -1,0 +1,16 @@
+choice
+    prompt "i.MX RT10xx SOC Chip select"
+    default IMXRT10XX_NOP
+    config IMXRT10XX_NOP
+        bool "IMXRT10xx_NOP"
+    config SOC_MIMXRT1052
+        bool "MIMXRT1052"
+    config SOC_MIMXRT1062
+        bool "MIMXRT1062"
+    config SOC_MIMXRT1064
+        bool "MIMXRT1064"
+endchoice
+if SOC_MIMXRT1052 || SOC_MIMXRT1062 || SOC_MIMXRT1064
+    config SOC_IMXRT10XX
+        bool; default y
+endif

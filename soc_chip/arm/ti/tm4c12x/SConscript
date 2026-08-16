@@ -1,0 +1,123 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_TM4C12X']):
+
+    # 型号宏映射：Kconfig 选项 → TivaWare 期望的设备宏
+    if GetDepend(['TM4C1230x']): CPPDEFINES += ['TM4C1230x']
+    if GetDepend(['TM4C1231x']): CPPDEFINES += ['TM4C1231x']
+    if GetDepend(['TM4C1232x']): CPPDEFINES += ['TM4C1232x']
+    if GetDepend(['TM4C1233x']): CPPDEFINES += ['TM4C1233x']
+    if GetDepend(['TM4C1236x']): CPPDEFINES += ['TM4C1236x']
+    if GetDepend(['TM4C1237x']): CPPDEFINES += ['TM4C1237x']
+    if GetDepend(['TM4C123Ax']): CPPDEFINES += ['TM4C123Ax']
+    if GetDepend(['TM4C123Bx']): CPPDEFINES += ['TM4C123Bx']
+    if GetDepend(['TM4C123Fx']): CPPDEFINES += ['TM4C123Fx']
+    if GetDepend(['TM4C123Gx']): CPPDEFINES += ['TM4C123Gx']
+    if GetDepend(['TM4C1290x']): CPPDEFINES += ['TM4C1290x']
+    if GetDepend(['TM4C1292x']): CPPDEFINES += ['TM4C1292x']
+    if GetDepend(['TM4C1294x']): CPPDEFINES += ['TM4C1294x']
+    if GetDepend(['TM4C1297x']): CPPDEFINES += ['TM4C1297x']
+    if GetDepend(['TM4C1299x']): CPPDEFINES += ['TM4C1299x']
+    if GetDepend(['TM4C129CN']): CPPDEFINES += ['TM4C129CN']
+    if GetDepend(['TM4C129DN']): CPPDEFINES += ['TM4C129DN']
+    if GetDepend(['TM4C129EN']): CPPDEFINES += ['TM4C129EN']
+    if GetDepend(['TM4C129NC']): CPPDEFINES += ['TM4C129NC']
+    if GetDepend(['TM4C129XNC']): CPPDEFINES += ['TM4C129XNC']
+    if GetDepend(['TM4C129Lx']):  CPPDEFINES += ['TM4C129Lx']
+
+    # CMSIS 源文件（TivaWare 启动文件）
+    cmsis_src_dir = cwd + '/cmsis/Source/Templates/gcc'
+    if os.path.isdir(cmsis_src_dir):
+        # TM4C123x 系列
+        if GetDepend(['TM4C1230x']) or GetDepend(['TM4C1231x']) or \
+           GetDepend(['TM4C1232x']) or GetDepend(['TM4C1233x']) or \
+           GetDepend(['TM4C1236x']) or GetDepend(['TM4C1237x']) or \
+           GetDepend(['TM4C123Ax']) or GetDepend(['TM4C123Bx']) or \
+           GetDepend(['TM4C123Fx']) or GetDepend(['TM4C123Gx']):
+            startup_file = cmsis_src_dir + '/startup_gcc_TM4C123.c'
+            if os.path.isfile(startup_file):
+                src += [startup_file]
+        # TM4C129x 系列
+        elif GetDepend(['TM4C1290x']) or GetDepend(['TM4C1292x']) or \
+             GetDepend(['TM4C1294x']) or GetDepend(['TM4C1297x']) or \
+             GetDepend(['TM4C1299x']) or GetDepend(['TM4C129CN']) or \
+             GetDepend(['TM4C129DN']) or GetDepend(['TM4C129EN']) or \
+             GetDepend(['TM4C129NC']) or GetDepend(['TM4C129XNC']) or \
+             GetDepend(['TM4C129Lx']):
+            startup_file = cmsis_src_dir + '/startup_gcc_TM4C129.c'
+            if os.path.isfile(startup_file):
+                src += [startup_file]
+        else:
+            # 默认使用 TM4C123x
+            startup_file = cmsis_src_dir + '/startup_gcc_TM4C123.c'
+            if os.path.isfile(startup_file):
+                src += [startup_file]
+
+    # TivaWare DriverLib 源文件
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        # 基础模块（始终需要）
+        hal_core = ['sysctl.c', 'interrupt.c', 'cpu.c', 'fpu.c', 'timer.c', 'watchdog.c']
+        for f in hal_core:
+            fpath = hal_src_dir + '/' + f
+            if os.path.isfile(fpath):
+                src += [fpath]
+
+        if GetDepend(['BSP_USING_GPIO']):
+            if os.path.isfile(hal_src_dir + '/gpio.c'):
+                src += [hal_src_dir + '/gpio.c']
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/uart.c'):
+                src += [hal_src_dir + '/uart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/ssi.c'):
+                src += [hal_src_dir + '/ssi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/i2c.c'):
+                src += [hal_src_dir + '/i2c.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/adc.c'):
+                src += [hal_src_dir + '/adc.c']
+        if GetDepend(['BSP_USING_TIMER']): src += ['drv/drv_timer.c']
+        if GetDepend(['BSP_USING_PWM']):
+            if os.path.isfile(hal_src_dir + '/pwm.c'):
+                src += [hal_src_dir + '/pwm.c']
+        if GetDepend(['BSP_USING_CAN']):
+            if os.path.isfile(hal_src_dir + '/can.c'):
+                src += [hal_src_dir + '/can.c']
+        if GetDepend(['BSP_USING_USB']):
+            if os.path.isfile(hal_src_dir + '/usb.c'):
+                src += [hal_src_dir + '/usb.c']
+
+    # 我们的芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_TIMER']): src += ['drv/drv_timer.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,                        # tm4c12x_hal_conf.h
+    ]
+
+group = DefineGroup('tm4c12x', src,
+                    depend=['SOC_TM4C12X'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES,
+                    CFLAGS=' -include stdbool.h ')
+Return('group')

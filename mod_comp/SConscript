@@ -1,0 +1,42 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+objs = []
+
+if GetDepend(['ZC_AUDIO_CLASS_EN']):
+    objs += SConscript('audio/SConscript')
+
+if GetDepend(['ZC_INPUT_CLASS_EN']):
+    objs += SConscript('input/SConscript')
+
+if GetDepend(['ZC_MEDIA_CLASS_EN']):
+    objs += SConscript('media/SConscript')
+
+if GetDepend(['ZC_MOTOR_CLASS_EN']):
+    objs += SConscript('motor/SConscript')
+
+if GetDepend(['ZC_NETWORK_CLASS_EN']):
+    objs += SConscript('network/SConscript')
+
+if GetDepend(['ZC_SENSOR_CLASS_EN']):
+    objs += SConscript('sensor/SConscript')
+
+if GetDepend(['ZC_SOC_PERIPHERAL_CLASS_EN']):
+    objs += SConscript('soc_peripheral/SConscript')
+
+if GetDepend(['ZC_STORE_CLASS_EN']):
+    objs += SConscript('store/SConscript')
+
+if GetDepend(['ZC_POWER_CLASS_EN']):
+    objs += SConscript('power/SConscript')
+
+if GetDepend(['ZC_ACTUATOR_CLASS_EN']):
+    objs += SConscript('actuator/SConscript')
+
+if GetDepend(['ZC_MISC_CLASS_EN']):
+    objs += SConscript('misc/SConscript')
+
+Return('objs')

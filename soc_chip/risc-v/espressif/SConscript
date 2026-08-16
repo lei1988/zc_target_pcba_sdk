@@ -1,0 +1,40 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+group = []
+
+if GetDepend(['SOC_ESPRESSIF_RISCV']):
+
+    # Common drivers (ESP-IDF wrapper style, for chips without chip-specific drv/)
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    esp_idf_path = os.getenv('ESP_IDF_PATH', '/opt/esp-idf')
+    path = [
+        cwd + '/drv',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        esp_idf_path + '/components/driver/include',
+        esp_idf_path + '/components/hal/include',
+        esp_idf_path + '/components/esp_common/include',
+        esp_idf_path + '/components/esp_rom/include',
+        esp_idf_path + '/components/riscv/include',
+    ]
+
+    group += [DefineGroup('espressif_riscv', src,
+                         depend=['SOC_ESPRESSIF_RISCV'],
+                         CPPPATH=path)]
+
+    # Chip-specific sub-builds (raw register-level drivers)
+    if GetDepend(['SOC_ESP32C3']):
+        group += [SConscript(cwd + '/esp32c3/SConscript')]
+
+Return('group')

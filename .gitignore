@@ -3,8 +3,23 @@
 .cache
 SI
 __pycache__/
+*.pyc
 out/
 build/
+
+# 交叉编译工具链（体积大，不入库；需自行下载解压到 tools/ 下）
+tools/xtensa-esp-elf/
+# Cline 本地配置，不入库
+.claude/
+.DS_Srote
+# Kconfig / SCons 生成产物，不应提交
+.config
+.config.old
+rtconfig.h
+config.mk
+Makefile
+.sconsign.dblite
+zc_config.h
 **/MDK-ARM/DebugConfig/**
 **/MDK-ARM/RTE/**
 **/obj/**

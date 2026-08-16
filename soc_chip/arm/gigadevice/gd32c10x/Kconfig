@@ -1,0 +1,15 @@
+choice
+    prompt "GD32C10x SOC Chip select"
+    default GD32C10X_NOP
+
+    config GD32C10X_NOP
+        bool "GD32C10x_NOP"
+        help
+            "Select this option to build for GD32C10x devices."
+
+    config GD32C103
+        bool "GD32C103"
+        help
+            "Select this option to build for GD32C103 devices."
+
+endchoice

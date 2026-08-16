@@ -1,0 +1,30 @@
+choice
+    prompt "STM8LXX SOC Chip select"
+    default STM8LXX_NOP
+
+    config STM8LXX_NOP
+        bool "STM8LXX_NOP"
+        help
+            "Select this option to build for STM8LXX devices."
+
+    config STM8L0XX
+        bool "STM8L0XX"
+        help
+            "Select this option to build for STM8L0XX devices."
+
+    config STM8L10X
+        bool "STM8L10X"
+        help
+            "Select this option to build for STM8L10X devices."
+
+    config STM8L15X
+        bool "STM8L15X"
+        help
+            "Select this option to build for STM8L15X devices."
+
+    config STM8L16X
+        bool "STM8L16X"
+        help
+            "Select this option to build for STM8L16X devices."
+
+endchoice

@@ -1,0 +1,50 @@
+menuconfig ZC_NETWORK_CLASS_EN
+    bool "Enable 网络 class"
+    default n
+    help
+      "网络 类外设测试组件"
+
+if ZC_NETWORK_CLASS_EN
+config ZC_BLE_COMP_EN
+    bool "Enable BLE蓝牙低功耗 (zc_ble_comp)"
+    default n
+    help
+      "BLE蓝牙低功耗，接口：UART/SPI"
+
+config ZC_WIFI_COMP_EN
+    bool "Enable WiFi (zc_wifi_comp)"
+    default n
+    help
+      "WiFi，接口：SDIO/UART"
+
+config ZC_ETH_COMP_EN
+    bool "Enable 以太网 (zc_eth_comp)"
+    default n
+    help
+      "以太网，接口：RMII/MII"
+
+config ZC_GNSS_COMP_EN
+    bool "Enable GNSS定位 (zc_gnss_comp)"
+    default n
+    help
+      "GNSS定位，接口：UART"
+
+config ZC_NFC_COMP_EN
+    bool "Enable NFC近场通信 (zc_nfc_comp)"
+    default n
+    help
+      "NFC近场通信，接口：I2C/SPI"
+
+config ZC_RF_COMP_EN
+    bool "Enable 图传/遥控射频 (zc_rf_comp)"
+    default n
+    help
+      "图传/遥控射频，接口：RF"
+
+config ZC_ZIGBEE_COMP_EN
+    bool "Enable Zigbee/Thread (zc_zigbee_comp)"
+    default n
+    help
+      "Zigbee/Thread，接口：UART/SPI"
+
+endif

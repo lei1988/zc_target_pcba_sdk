@@ -1,0 +1,36 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+objs = []
+dirs = []
+if GetDepend(['SOC_LPC800']):
+    dirs += ['lpc800']
+if GetDepend(['SOC_LPC55XX']):
+    dirs += ['lpc55xx']
+if GetDepend(['SOC_LPC546XX']):
+    dirs += ['lpc546xx']
+if GetDepend(['SOC_LPC5411X']):
+    dirs += ['lpc5411x']
+if GetDepend(['SOC_LPC540XX']):
+    dirs += ['lpc540xx']
+if GetDepend(['SOC_LPC51UXX']):
+    dirs += ['lpc51uxx']
+if GetDepend(['SOC_KINETIS_K']):
+    dirs += ['kinetis_k']
+if GetDepend(['SOC_KINETIS_E']):
+    dirs += ['kinetis_e']
+if GetDepend(['SOC_IMXRT10XX']):
+    dirs += ['imxrt10xx']
+if GetDepend(['SOC_IMXRT11XX']):
+    dirs += ['imxrt11xx']
+if GetDepend(['SOC_MCXA']):
+    dirs += ['mcxa']
+for d in dirs:
+    path = os.path.join(cwd, d)
+    if os.path.isfile(os.path.join(path, 'SConscript')):
+        objs = objs + SConscript(os.path.join(d, 'SConscript'))
+
+Return('objs')

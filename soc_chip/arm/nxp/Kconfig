@@ -1,0 +1,73 @@
+NXP_SOC_DIR := $(SOC_CHIP_DIR)/arm/nxp
+
+choice
+    prompt "NXP SOC Chip select"
+    default SOC_LPC55XX
+
+    menuconfig SOC_LPC55XX
+        bool "LPC55xx (Cortex-M33)"
+        if SOC_LPC55XX
+            source "$(NXP_SOC_DIR)/lpc55xx/Kconfig"
+        endif
+
+    menuconfig SOC_LPC546XX
+        bool "LPC546xx (Cortex-M4)"
+        if SOC_LPC546XX
+            source "$(NXP_SOC_DIR)/lpc546xx/Kconfig"
+        endif
+
+    menuconfig SOC_LPC800
+        bool "LPC800 (Cortex-M0+)"
+        if SOC_LPC800
+            source "$(NXP_SOC_DIR)/lpc800/Kconfig"
+        endif
+
+    menuconfig SOC_LPC5411X
+        bool "LPC5411x (Cortex-M4)"
+        if SOC_LPC5411X
+            source "$(NXP_SOC_DIR)/lpc5411x/Kconfig"
+        endif
+
+    menuconfig SOC_LPC540XX
+        bool "LPC540xx (Cortex-M4)"
+        if SOC_LPC540XX
+            source "$(NXP_SOC_DIR)/lpc540xx/Kconfig"
+        endif
+
+    menuconfig SOC_LPC51UXX
+        bool "LPC51Uxx (Cortex-M0+)"
+        if SOC_LPC51UXX
+            source "$(NXP_SOC_DIR)/lpc51uxx/Kconfig"
+        endif
+
+    menuconfig SOC_KINETIS_K
+        bool "Kinetis K (Cortex-M4)"
+        if SOC_KINETIS_K
+            source "$(NXP_SOC_DIR)/kinetis_k/Kconfig"
+        endif
+
+    menuconfig SOC_KINETIS_E
+        bool "Kinetis E (Cortex-M0+)"
+        if SOC_KINETIS_E
+            source "$(NXP_SOC_DIR)/kinetis_e/Kconfig"
+        endif
+
+    menuconfig SOC_IMXRT10XX
+        bool "i.MX RT10xx (Cortex-M7)"
+        if SOC_IMXRT10XX
+            source "$(NXP_SOC_DIR)/imxrt10xx/Kconfig"
+        endif
+
+    menuconfig SOC_IMXRT11XX
+        bool "i.MX RT11xx (Cortex-M7)"
+        if SOC_IMXRT11XX
+            source "$(NXP_SOC_DIR)/imxrt11xx/Kconfig"
+        endif
+
+    menuconfig SOC_MCXA
+        bool "MCXA (Cortex-M33)"
+        if SOC_MCXA
+            source "$(NXP_SOC_DIR)/mcxa/Kconfig"
+        endif
+
+endchoice

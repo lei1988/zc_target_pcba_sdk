@@ -1,0 +1,40 @@
+choice
+    prompt "STM32F1xx SOC Chip select"
+    default STM32F1XX_NOP
+
+    config STM32F1XX_NOP
+        bool "STM32F1xx_NOP"
+        help
+            "Select this option to build for STM32F1xx devices."
+
+    config STM32F100x
+        bool "STM32F100x"
+        help
+            "Select this option to build for STM32F100x (Value Line) devices."
+
+    config STM32F101x
+        bool "STM32F101x"
+        help
+            "Select this option to build for STM32F101x devices."
+
+    config STM32F102x
+        bool "STM32F102x"
+        help
+            "Select this option to build for STM32F102x devices."
+
+    config STM32F103x
+        bool "STM32F103x"
+        help
+            "Select this option to build for STM32F103x devices."
+
+    config STM32F105x
+        bool "STM32F105x"
+        help
+            "Select this option to build for STM32F105x devices."
+
+    config STM32F107x
+        bool "STM32F107x"
+        help
+            "Select this option to build for STM32F107x devices."
+
+endchoice

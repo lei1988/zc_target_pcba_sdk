@@ -1,0 +1,33 @@
+ESP32C3_CHIP_DIR := $(SOC_CHIP_DIR)/risc-v/espressif/esp32c3
+
+if SOC_ESP32C3
+
+config SOC_ESP32C3_GPIO_PIN_COUNT
+    int
+    default 22
+
+config SOC_ESP32C3_UART_COUNT
+    int
+    default 2
+
+config SOC_ESP32C3_SPI_COUNT
+    int
+    default 1
+
+config SOC_ESP32C3_I2C_COUNT
+    int
+    default 1
+
+config SOC_ESP32C3_LEDC_CHANNELS
+    int
+    default 6
+
+config SOC_ESP32C3_ADC_CHANNELS
+    int
+    default 5
+
+config SOC_ESP32C3_APB_CLOCK_HZ
+    int
+    default 80000000
+
+endif

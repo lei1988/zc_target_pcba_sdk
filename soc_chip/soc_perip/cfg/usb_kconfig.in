@@ -1,0 +1,6 @@
+menuconfig BSP_USING_USB
+    bool "Enable USB Driver"
+    default n
+    help
+        "Select this option to enable USB driver support."
+

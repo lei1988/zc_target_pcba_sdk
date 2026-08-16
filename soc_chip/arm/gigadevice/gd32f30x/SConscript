@@ -1,0 +1,88 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_GD32F30X']):
+
+    # 型号宏映射：Kconfig 选项 → GD32 标准库期望的设备宏
+    if GetDepend(['GD32F30X_CL']): CPPDEFINES += ['GD32F30X_CL']
+    if GetDepend(['GD32F30X_HD']): CPPDEFINES += ['GD32F30X_HD']
+    if GetDepend(['GD32F30X_XD']): CPPDEFINES += ['GD32F30X_XD']
+
+    # CMSIS 源文件
+    cmsis_src_dir = cwd + '/cmsis/Source'
+    if os.path.isdir(cmsis_src_dir):
+        # 系统初始化文件
+        sys_file = cmsis_src_dir + '/system_gd32f30x.c'
+        if os.path.isfile(sys_file):
+            src += [sys_file]
+        # 启动文件（根据型号选择）
+        startup_file = cmsis_src_dir + '/startup_gd32f30x_hd.s'
+        if GetDepend(['GD32F30X_CL']):
+            startup_file = cmsis_src_dir + '/startup_gd32f30x_cl.s'
+        elif GetDepend(['GD32F30X_HD']):
+            startup_file = cmsis_src_dir + '/startup_gd32f30x_hd.s'
+        elif GetDepend(['GD32F30X_XD']):
+            startup_file = cmsis_src_dir + '/startup_gd32f30x_xd.s'
+        if os.path.isfile(startup_file):
+            src += [startup_file]
+
+    # GD32 标准外设库
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        if GetDepend(['BSP_USING_GPIO']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_gpio.c'):
+                src += [hal_src_dir + '/gd32f30x_gpio.c']
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_usart.c'):
+                src += [hal_src_dir + '/gd32f30x_usart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_spi.c'):
+                src += [hal_src_dir + '/gd32f30x_spi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_i2c.c'):
+                src += [hal_src_dir + '/gd32f30x_i2c.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_adc.c'):
+                src += [hal_src_dir + '/gd32f30x_adc.c']
+        if GetDepend(['BSP_USING_PWM']) or GetDepend(['BSP_USING_TIMER']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_timer.c'):
+                src += [hal_src_dir + '/gd32f30x_timer.c']
+        if GetDepend(['BSP_USING_CAN']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_can.c'):
+                src += [hal_src_dir + '/gd32f30x_can.c']
+        if GetDepend(['BSP_USING_DAC']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_dac.c'):
+                src += [hal_src_dir + '/gd32f30x_dac.c']
+        if GetDepend(['BSP_USING_ENET']):
+            if os.path.isfile(hal_src_dir + '/gd32f30x_enet.c'):
+                src += [hal_src_dir + '/gd32f30x_enet.c']
+
+    # 我们的芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,                        # gd32f30x_hal_conf.h
+    ]
+
+group = DefineGroup('gd32f30x', src,
+                    depend=['SOC_GD32F30X'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+Return('group')

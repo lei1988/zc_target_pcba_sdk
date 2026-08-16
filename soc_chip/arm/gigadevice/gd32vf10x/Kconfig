@@ -1,0 +1,35 @@
+choice
+    prompt "GD32VF10x SOC Chip select"
+    default GD32VF10X_NOP
+
+    config GD32VF10X_NOP
+        bool "GD32VF10x_NOP"
+        help
+            "Select this option to build for GD32VF10x devices."
+
+    config GD32VF103
+        bool "GD32VF103"
+        help
+            "Select this option to build for GD32VF103 devices."
+
+    config GD32VF103V_EVAL
+        bool "GD32VF103V_EVAL"
+        help
+            "Select this option to build for GD32VF103V_EVAL board."
+
+    config GD32VF103R_START
+        bool "GD32VF103R_START"
+        help
+            "Select this option to build for GD32VF103R_START board."
+
+    config GD32VF103C_START
+        bool "GD32VF103C_START"
+        help
+            "Select this option to build for GD32VF103C_START board."
+
+    config GD32VF103T_START
+        bool "GD32VF103T_START"
+        help
+            "Select this option to build for GD32VF103T_START board."
+
+endchoice

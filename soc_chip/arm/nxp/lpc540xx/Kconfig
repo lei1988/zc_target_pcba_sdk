@@ -1,0 +1,22 @@
+choice
+    prompt "LPC540xx SOC Chip select"
+    default LPC540XX_NOP
+
+    config LPC540XX_NOP
+        bool "LPC540xx_NOP"
+
+    config SOC_LPC54018
+        bool "LPC54018"
+
+    config SOC_LPC54018M
+        bool "LPC54018M"
+
+    config SOC_LPC54S018
+        bool "LPC54S018"
+endchoice
+
+if SOC_LPC54018 || SOC_LPC54018M || SOC_LPC54S018
+    config SOC_LPC540XX
+        bool
+        default y
+endif

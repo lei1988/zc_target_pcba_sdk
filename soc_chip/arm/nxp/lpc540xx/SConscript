@@ -1,0 +1,75 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_LPC540XX']):
+
+    # 型号宏映射：Kconfig 选项 → NXP SDK 期望的设备宏
+    if GetDepend(['SOC_LPC54018']):  CPPDEFINES += ['LPC54018']
+    if GetDepend(['SOC_LPC54018M']): CPPDEFINES += ['LPC54018M']
+    if GetDepend(['SOC_LPC54S018']): CPPDEFINES += ['LPC54S018']
+
+    # CMSIS 源文件（当前仅 LPC54018 的设备文件存在于本目录）
+    cmsis_src_dir = cwd + '/cmsis/Source/Templates'
+    if os.path.isdir(cmsis_src_dir):
+        sys_file = cmsis_src_dir + '/system_LPC54018.c'
+        if os.path.isfile(sys_file):
+            src += [sys_file]
+        startup_file = cmsis_src_dir + '/gcc/startup_LPC54018.S'
+        if os.path.isfile(startup_file):
+            src += [startup_file]
+
+    # HAL 源文件条件编译（NXP MCUXpresso SDK，Flexcomm 外设架构）
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        hal_core = ['fsl_clock.c', 'fsl_common.c', 'fsl_gpio.c', 'fsl_flexcomm.c',
+                    'fsl_power.c', 'fsl_reset.c']
+        for f in hal_core:
+            fpath = hal_src_dir + '/' + f
+            if os.path.isfile(fpath):
+                src += [fpath]
+
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/fsl_usart.c'):
+                src += [hal_src_dir + '/fsl_usart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/fsl_spi.c'):
+                src += [hal_src_dir + '/fsl_spi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/fsl_i2c.c'):
+                src += [hal_src_dir + '/fsl_i2c.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/fsl_adc.c'):
+                src += [hal_src_dir + '/fsl_adc.c']
+        if GetDepend(['BSP_USING_PWM']):
+            if os.path.isfile(hal_src_dir + '/fsl_ctimer.c'):
+                src += [hal_src_dir + '/fsl_ctimer.c']
+
+    # 芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,
+    ]
+
+group = DefineGroup('lpc540xx', src,
+                    depend=['SOC_LPC540XX'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+Return('group')

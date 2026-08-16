@@ -1,0 +1,25 @@
+choice
+    prompt "LPC55xx SOC Chip select"
+    default SOC_LPC55XX_NOP
+
+    config SOC_LPC55XX_NOP
+        bool "LPC55xx_NOP"
+        help
+            "Select this option to build for LPC55xx devices."
+
+    config SOC_LPC551x
+        bool "LPC551x"
+        help
+            "Select this option to build for LPC551x devices."
+
+    config SOC_LPC552x
+        bool "LPC552x"
+        help
+            "Select this option to build for LPC552x devices."
+
+    config SOC_LPC55S6x
+        bool "LPC55S6x"
+        help
+            "Select this option to build for LPC55S6x devices."
+
+endchoice

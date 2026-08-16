@@ -1,0 +1,11 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_BUZZER_COMP_EN']):   src += ['zc_buzzer_comp.c']
+if GetDepend(['ZC_MIC_COMP_EN']):   src += ['zc_mic_comp.c']
+if GetDepend(['ZC_SPEAKER_COMP_EN']):   src += ['zc_speaker_comp.c']
+
+group = DefineGroup('mod_audio', src, depend=['ZC_AUDIO_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

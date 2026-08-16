@@ -1,0 +1,16 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_BH_MOTOR_COMP_EN']):   src += ['zc_bh_motor_comp.c']
+if GetDepend(['ZC_BL_MOTOR_COMP_EN']):   src += ['zc_bl_motor_comp.c']
+if GetDepend(['ZC_FAN_MOTOR_COMP_EN']):   src += ['zc_fan_motor_comp.c']
+if GetDepend(['ZC_WATER_MOTOR_COMP_EN']):   src += ['zc_water_motor_comp.c']
+if GetDepend(['ZC_HAPTIC_COMP_EN']):   src += ['zc_haptic_comp.c']
+if GetDepend(['ZC_STEPPER_COMP_EN']):   src += ['zc_stepper_comp.c']
+if GetDepend(['ZC_SERVO_COMP_EN']):   src += ['zc_servo_comp.c']
+if GetDepend(['ZC_ESC_COMP_EN']):   src += ['zc_esc_comp.c']
+
+group = DefineGroup('mod_motor', src, depend=['ZC_MOTOR_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

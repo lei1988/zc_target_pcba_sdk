@@ -1,0 +1,16 @@
+choice
+    prompt "ESP32S2 SOC Chip select"
+    default ESP32S2_NOP
+
+    config ESP32S2_NOP
+        bool "ESP32S2_NOP"
+
+    config SOC_ESP32S2
+        bool "ESP32S2"
+endchoice
+
+if SOC_ESP32S2
+    config SOC_ESPRESSIF_XTENSA
+        bool
+        default y
+endif

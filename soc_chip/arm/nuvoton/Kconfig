@@ -1,0 +1,16 @@
+NUVOTON_SOC_DIR := $(SOC_CHIP_DIR)/arm/nuvoton
+
+choice
+    prompt "Nuvoton SOC Chip select"
+    default SOC_M460
+
+    menuconfig SOC_M460
+        bool "M460"
+        help
+            "Select this option to build for M460 devices."
+
+        if SOC_M460
+            source "$(NUVOTON_SOC_DIR)/m460/Kconfig"
+        endif
+
+endchoice

@@ -1,0 +1,40 @@
+choice
+    prompt "LPC546xx SOC Chip select"
+    default SOC_LPC54628
+
+    config SOC_LPC54605
+        bool "LPC54605"
+        help
+            "Select this option to build for LPC54605 devices (Cortex-M4)."
+
+    config SOC_LPC54606
+        bool "LPC54606"
+        help
+            "Select this option to build for LPC54606 devices (Cortex-M4)."
+
+    config SOC_LPC54607
+        bool "LPC54607"
+        help
+            "Select this option to build for LPC54607 devices (Cortex-M4)."
+
+    config SOC_LPC54608
+        bool "LPC54608"
+        help
+            "Select this option to build for LPC54608 devices (Cortex-M4)."
+
+    config SOC_LPC54616
+        bool "LPC54616"
+        help
+            "Select this option to build for LPC54616 devices (Cortex-M4)."
+
+    config SOC_LPC54618
+        bool "LPC54618"
+        help
+            "Select this option to build for LPC54618 devices (Cortex-M4)."
+
+    config SOC_LPC54628
+        bool "LPC54628"
+        help
+            "Select this option to build for LPC54628 devices (Cortex-M4)."
+
+endchoice

@@ -1,0 +1,78 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_GD32F1X0']):
+
+    # 型号宏映射：Kconfig 型号选项 → gd32f1x0.h 实际要求的设备类别宏
+    # gd32f1x0.h 只识别 GD32F170_190 / GD32F130_150 两个类别宏，不识别具体型号名
+    if GetDepend(['GD32F170']) or GetDepend(['GD32F190']):
+        CPPDEFINES += ['GD32F170_190']
+    if GetDepend(['GD32F130']) or GetDepend(['GD32F150']):
+        CPPDEFINES += ['GD32F130_150']
+
+    # CMSIS 源文件
+    cmsis_src_dir = cwd + '/cmsis/Source'
+    if os.path.isdir(cmsis_src_dir):
+        sys_file = cmsis_src_dir + '/system_gd32f1x0.c'
+        if os.path.isfile(sys_file):
+            src += [sys_file]
+
+        startup_file = cmsis_src_dir + '/startup_gd32f1x0.s'
+        if os.path.isfile(startup_file):
+            src += [startup_file]
+
+    # GD32 标准外设库
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        if GetDepend(['BSP_USING_GPIO']):
+            if os.path.isfile(hal_src_dir + '/gd32f1x0_gpio.c'):
+                src += [hal_src_dir + '/gd32f1x0_gpio.c']
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/gd32f1x0_usart.c'):
+                src += [hal_src_dir + '/gd32f1x0_usart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/gd32f1x0_spi.c'):
+                src += [hal_src_dir + '/gd32f1x0_spi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/gd32f1x0_i2c.c'):
+                src += [hal_src_dir + '/gd32f1x0_i2c.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/gd32f1x0_adc.c'):
+                src += [hal_src_dir + '/gd32f1x0_adc.c']
+        if GetDepend(['BSP_USING_PWM']) or GetDepend(['BSP_USING_TIMER']):
+            if os.path.isfile(hal_src_dir + '/gd32f1x0_timer.c'):
+                src += [hal_src_dir + '/gd32f1x0_timer.c']
+        if GetDepend(['BSP_USING_DAC']):
+            if os.path.isfile(hal_src_dir + '/gd32f1x0_dac.c'):
+                src += [hal_src_dir + '/gd32f1x0_dac.c']
+
+    # 芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,
+    ]
+
+group = DefineGroup('gd32f1x0', src,
+                    depend=['SOC_GD32F1X0'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+
+Return('group')

@@ -1,0 +1,22 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd = GetCurrentDir()
+src = ['board.c']
+
+if GetDepend(['ZC_BH_MOTOR_COMP_EN']) or GetDepend(['ZC_LIDAR_COMP_EN']) or GetDepend(['ZC_TOF_COMP_EN']) or GetDepend(['ZC_BATTERY_COMP_EN']) or GetDepend(['ZC_SPEAKER_COMP_EN']) or GetDepend(['ZC_BUTTON_COMP_EN']) or GetDepend(['ZC_LED_COMP_EN']):
+    src += ['board_app.c', 'board_self_test.c']
+
+CPPPATH = [
+    cwd,
+    ZCC_ROOT + '/soc_chip/soc_perip/include',
+    ZCC_ROOT + '/soc_chip/xtensa/espressif/esp32s3',
+    ZCC_ROOT + '/soc_chip/xtensa/espressif/esp32s3/hal/Inc',
+    ZCC_ROOT + '/soc_chip/xtensa/espressif/esp32s3/cmsis/Include',
+    ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+]
+
+group = DefineGroup('board_esp32s3_robotvacuum', src, depend=['BOARD_ESP32S3_ROBOTVACUUM'], CPPPATH=CPPPATH)
+Return('group')

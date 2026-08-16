@@ -1,0 +1,30 @@
+choice
+    prompt "STM32F2xx SOC Chip select"
+    default STM32F2XX_NOP
+
+    config STM32F2XX_NOP
+        bool "STM32F2xx_NOP"
+        help
+            "Select this option to build for STM32F2xx devices."
+
+    config STM32F20x
+        bool "STM32F20x"
+        help
+            "Select this option to build for STM32F20x devices."
+
+    config STM32F207x
+        bool "STM32F207x"
+        help
+            "Select this option to build for STM32F207x devices."
+
+    config STM32F21x
+        bool "STM32F21x"
+        help
+            "Select this option to build for STM32F21x devices."
+
+    config STM32F217x
+        bool "STM32F217x"
+        help
+            "Select this option to build for STM32F217x devices."
+
+endchoice

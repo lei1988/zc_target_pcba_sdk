@@ -1,0 +1,15 @@
+choice
+    prompt "GD32F403 SOC Chip select"
+    default GD32F403_NOP
+
+    config GD32F403_NOP
+        bool "GD32F403_NOP"
+        help
+            "Select this option to build for GD32F403 devices."
+
+    config GD32F403
+        bool "GD32F403"
+        help
+            "Select this option to build for GD32F403 devices."
+
+endchoice

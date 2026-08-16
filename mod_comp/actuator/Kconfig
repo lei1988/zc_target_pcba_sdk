@@ -1,0 +1,26 @@
+menuconfig ZC_ACTUATOR_CLASS_EN
+    bool "Enable 执行器 class"
+    default n
+    help
+      "执行器 类外设测试组件"
+
+if ZC_ACTUATOR_CLASS_EN
+config ZC_LED_COMP_EN
+    bool "Enable LED指示灯/灯效 (zc_led_comp)"
+    default n
+    help
+      "LED指示灯/灯效，接口：PWM"
+
+config ZC_HEATER_COMP_EN
+    bool "Enable 加热片/PTC (zc_heater_comp)"
+    default n
+    help
+      "加热片/PTC，接口：PWM"
+
+config ZC_TRIAC_COMP_EN
+    bool "Enable 可控硅调光 (zc_triac_comp)"
+    default n
+    help
+      "可控硅调光，接口：PWM"
+
+endif

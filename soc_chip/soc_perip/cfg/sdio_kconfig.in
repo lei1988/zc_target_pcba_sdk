@@ -1,0 +1,6 @@
+menuconfig BSP_USING_SDIO
+     bool "Enable SDIO Driver"
+     default n
+     help
+         "Select this option to enable SDIO driver support."
+

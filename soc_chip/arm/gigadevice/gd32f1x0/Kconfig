@@ -1,0 +1,30 @@
+choice
+    prompt "GD32F1x0 SOC Chip select"
+    default GD32F1X0_NOP
+
+    config GD32F1X0_NOP
+        bool "GD32F1x0_NOP"
+        help
+            "Select this option to build for GD32F1x0 devices."
+
+    config GD32F130
+        bool "GD32F130"
+        help
+            "Select this option to build for GD32F130 devices."
+
+    config GD32F150
+        bool "GD32F150"
+        help
+            "Select this option to build for GD32F150 devices."
+
+    config GD32F170
+        bool "GD32F170"
+        help
+            "Select this option to build for GD32F170 devices."
+
+    config GD32F190
+        bool "GD32F190"
+        help
+            "Select this option to build for GD32F190 devices."
+
+endchoice

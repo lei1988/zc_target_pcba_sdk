@@ -1,9 +1,0 @@
-
-ST_SOC_DIR := $(SOC_CHIP_DIR)/st
-
-menu "ST SOC Chip select"
-    osource "$(ST_SOC_DIR)/stm32f1xx/Kconfig"
-    osource "$(ST_SOC_DIR)/stm32f4xx/Kconfig"
-    osource "$(ST_SOC_DIR)/stm32h7xx/Kconfig"
-    osource "$(ST_SOC_DIR)/stm32mpxx/Kconfig"
-endmenu

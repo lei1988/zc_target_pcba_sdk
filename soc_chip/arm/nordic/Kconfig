@@ -1,0 +1,53 @@
+choice
+    prompt "Nordic SOC Chip select"
+    default NRF52XX_NOP
+
+    config NRF52XX_NOP
+        bool "nRF52xx_NOP"
+        help
+            "Select this option to build for nRF52xx devices."
+
+    config SOC_NRF52805
+        bool "nRF52805"
+        help
+            "Select this option to build for nRF52805 devices."
+
+    config SOC_NRF52810
+        bool "nRF52810"
+        help
+            "Select this option to build for nRF52810 devices."
+
+    config SOC_NRF52811
+        bool "nRF52811"
+        help
+            "Select this option to build for nRF52811 devices."
+
+    config SOC_NRF52820
+        bool "nRF52820"
+        help
+            "Select this option to build for nRF52820 devices."
+
+    config SOC_NRF52832
+        bool "nRF52832"
+        help
+            "Select this option to build for nRF52832 devices."
+
+    config SOC_NRF52833
+        bool "nRF52833"
+        help
+            "Select this option to build for nRF52833 devices."
+
+    config SOC_NRF52840
+        bool "nRF52840"
+        help
+            "Select this option to build for nRF52840 devices."
+
+endchoice
+
+if SOC_NRF52805 || SOC_NRF52810 || SOC_NRF52811 || SOC_NRF52820 || SOC_NRF52832 || SOC_NRF52833 || SOC_NRF52840
+    config SOC_NRF52XX
+        bool
+        default y
+        help
+            "Common config for all nRF52xx devices."
+endif

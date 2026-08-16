@@ -1,0 +1,96 @@
+choice
+    prompt "STM32F4xx SOC Chip select"
+    default STM32F4XX_NOP
+
+    config STM32F4XX_NOP
+        bool "STM32F4xx_NOP"
+        help
+            "Select this option to build for STM32F4xx devices."
+
+    config STM32F401x
+        bool "STM32F401x"
+        help
+            "Select this option to build for STM32F401x devices."
+
+    config STM32F405x
+        bool "STM32F405x"
+        help
+            "Select this option to build for STM32F405x devices."
+
+    config STM32F407x
+        bool "STM32F407x"
+        help
+            "Select this option to build for STM32F407x devices."
+
+    config STM32F410x
+        bool "STM32F410x"
+        help
+            "Select this option to build for STM32F410x devices."
+
+    config STM32F411x
+        bool "STM32F411x"
+        help
+            "Select this option to build for STM32F411x devices."
+
+    config STM32F412x
+        bool "STM32F412x"
+        help
+            "Select this option to build for STM32F412x devices."
+    
+    config STM32F413x
+        bool "STM32F413x"
+        help
+            "Select this option to build for STM32F413x devices."
+
+    config STM32F415x
+        bool "STM32F415x"
+        help
+            "Select this option to build for STM32F415x devices."
+
+    config STM32F417x
+        bool "STM32F417x"
+        help
+            "Select this option to build for STM32F417x devices."
+
+    config STM32F423x
+        bool "STM32F423x"
+        help
+            "Select this option to build for STM32F423x devices."
+
+    config STM32F427x
+        bool "STM32F427x"
+        help
+            "Select this option to build for STM32F427x devices."
+    
+    config STM32F429x
+        bool "STM32F429x"
+        help
+            "Select this option to build for STM32F429x devices."
+    
+    config STM32F437x
+        bool "STM32F437x"
+        help
+            "Select this option to build for STM32F437x devices."
+
+    config STM32F439x
+        bool "STM32F439x"
+        help
+            "Select this option to build for STM32F439x devices."
+
+    config STM32F446x
+        bool "STM32F446x"
+        help
+            "Select this option to build for STM32F446x devices."
+
+    config STM32F469x
+        bool "STM32F469x"
+        help
+            "Select this option to build for STM32F469x devices."
+
+    config STM32F479x
+        bool "STM32F479x"
+        help
+            "Select this option to build for STM32F479x devices." 
+
+    
+endchoice

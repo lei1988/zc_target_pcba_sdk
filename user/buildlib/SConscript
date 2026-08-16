@@ -9,6 +9,10 @@ hello.c
 mycpp_test.cpp
 """)
 
-group = DefineGroup('hello', src, depend = [''], CPPPATH = CPPPATH)
+# hello.c/mycpp_test.cpp 是编译系统自带的最小示例/自测代码，不是交付给客户
+# 的 SDK 内容——此前 depend=[''] 让它们跟任何配置都无关地被扫进构建里，导致
+# 生成交付库（LIBRARY_FILE）时这两个文件也被打进了库中。这里改成只在生成
+# 本机自测可执行文件（TARGET_EXEC_FILE）时才编译，交付库不会再包含它们。
+group = DefineGroup('zc_target_pcba', src, depend = ['TARGET_EXEC_FILE'], CPPPATH = CPPPATH)
 
 Return('group')

@@ -1,0 +1,6 @@
+# 智能插座 GD32E230 板级配置
+config BOARD_GD32E230_SMARTPLUG_INFO
+    bool
+    default y
+    help
+        "智能插座板级配置：GD32E230（GigaDevice），组件与引脚见 board_config.h。"

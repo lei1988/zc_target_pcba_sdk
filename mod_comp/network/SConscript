@@ -1,0 +1,15 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_BLE_COMP_EN']):   src += ['zc_ble_comp.c']
+if GetDepend(['ZC_WIFI_COMP_EN']):   src += ['zc_wifi_comp.c']
+if GetDepend(['ZC_ETH_COMP_EN']):   src += ['zc_eth_comp.c']
+if GetDepend(['ZC_GNSS_COMP_EN']):   src += ['zc_gnss_comp.c']
+if GetDepend(['ZC_NFC_COMP_EN']):   src += ['zc_nfc_comp.c']
+if GetDepend(['ZC_RF_COMP_EN']):   src += ['zc_rf_comp.c']
+if GetDepend(['ZC_ZIGBEE_COMP_EN']):   src += ['zc_zigbee_comp.c']
+
+group = DefineGroup('mod_network', src, depend=['ZC_NETWORK_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

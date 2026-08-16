@@ -1,0 +1,24 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_GPIO_COMP_EN']):   src += ['zc_gpio_comp.c']
+if GetDepend(['ZC_ADC_COMP_EN']):   src += ['zc_adc_comp.c']
+if GetDepend(['ZC_DAC_COMP_EN']):   src += ['zc_dac_comp.c']
+if GetDepend(['ZC_PWM_COMP_EN']):   src += ['zc_pwm_comp.c']
+if GetDepend(['ZC_I2C_COMP_EN']):   src += ['zc_i2c_comp.c']
+if GetDepend(['ZC_SPI_COMP_EN']):   src += ['zc_spi_comp.c']
+if GetDepend(['ZC_UART_COMP_EN']):   src += ['zc_uart_comp.c']
+if GetDepend(['ZC_I2S_COMP_EN']):   src += ['zc_i2s_comp.c']
+if GetDepend(['ZC_CAN_COMP_EN']):   src += ['zc_can_comp.c']
+if GetDepend(['ZC_USB_COMP_EN']):   src += ['zc_usb_comp.c']
+if GetDepend(['ZC_SDIO_COMP_EN']):   src += ['zc_sdio_comp.c']
+if GetDepend(['ZC_DCMI_COMP_EN']):   src += ['zc_dcmi_comp.c']
+if GetDepend(['ZC_LCD_COMP_EN']):   src += ['zc_lcd_comp.c']
+if GetDepend(['ZC_ETH_COMP_EN']):   src += ['zc_eth_comp.c']
+if GetDepend(['ZC_HDMI_COMP_EN']):   src += ['zc_hdmi_comp.c']
+if GetDepend(['ZC_RS485_COMP_EN']):   src += ['zc_rs485_comp.c']
+
+group = DefineGroup('mod_soc_peripheral', src, depend=['ZC_SOC_PERIPHERAL_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

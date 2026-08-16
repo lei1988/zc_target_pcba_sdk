@@ -1,0 +1,22 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd = GetCurrentDir()
+src = ['board.c']
+
+if GetDepend(['ZC_DISPLAY_COMP_EN']) or GetDepend(['ZC_PPG_COMP_EN']) or GetDepend(['ZC_IMU_COMP_EN']) or GetDepend(['ZC_BATTERY_COMP_EN']) or GetDepend(['ZC_HAPTIC_COMP_EN']) or GetDepend(['ZC_BUTTON_COMP_EN']):
+    src += ['board_app.c', 'board_self_test.c']
+
+CPPPATH = [
+    cwd,
+    ZCC_ROOT + '/soc_chip/soc_perip/include',
+    ZCC_ROOT + '/soc_chip/arm/nordic/nrf52xx',
+    ZCC_ROOT + '/soc_chip/arm/nordic/nrf52xx/hal/Inc',
+    ZCC_ROOT + '/soc_chip/arm/nordic/nrf52xx/cmsis/Include',
+    ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+]
+
+group = DefineGroup('board_nrf52832_smartwatch', src, depend=['BOARD_NRF52832_SMARTWATCH'], CPPPATH=CPPPATH)
+Return('group')

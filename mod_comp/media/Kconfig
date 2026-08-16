@@ -1,0 +1,26 @@
+menuconfig ZC_MEDIA_CLASS_EN
+    bool "Enable 媒体 class"
+    default n
+    help
+      "媒体 类外设测试组件"
+
+if ZC_MEDIA_CLASS_EN
+config ZC_CAMERA_COMP_EN
+    bool "Enable 摄像头 (zc_camera_comp)"
+    default n
+    help
+      "摄像头，接口：DCMI/MIPI"
+
+config ZC_DISPLAY_COMP_EN
+    bool "Enable 显示屏 (zc_display_comp)"
+    default n
+    help
+      "显示屏，接口：LCD"
+
+config ZC_TP_COMP_EN
+    bool "Enable 触摸屏 (zc_tp_comp)"
+    default n
+    help
+      "触摸屏，接口：I2C"
+
+endif

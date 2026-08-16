@@ -1,0 +1,84 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+src  = []
+path = []
+CPPDEFINES = []
+
+if GetDepend(['SOC_GD32VF10X']):
+
+    # 型号宏映射
+    if GetDepend(['GD32VF103']):         CPPDEFINES += ['GD32VF103']
+    if GetDepend(['GD32VF103V_EVAL']):   CPPDEFINES += ['GD32VF103V_EVAL']
+    if GetDepend(['GD32VF103R_START']):  CPPDEFINES += ['GD32VF103R_START']
+    if GetDepend(['GD32VF103C_START']):  CPPDEFINES += ['GD32VF103C_START']
+    if GetDepend(['GD32VF103T_START']):  CPPDEFINES += ['GD32VF103T_START']
+
+    # CMSIS 源文件（RISC-V 启动）
+    cmsis_src_dir = cwd + '/cmsis/Source'
+    if os.path.isdir(cmsis_src_dir):
+        # 系统初始化
+        sys_file = cmsis_src_dir + '/system_gd32vf103.c'
+        if os.path.isfile(sys_file):
+            src += [sys_file]
+        # RISC-V 启动和中断处理
+        for f in ['start.S', 'entry.S', 'handlers.c', 'init.c', 'n200_func.c']:
+            fp = cmsis_src_dir + '/' + f
+            if os.path.isfile(fp):
+                src += [fp]
+
+    # GD32 标准外设库（所有型号共用 gd32vf103 库）
+    hal_src_dir = cwd + '/hal/Src'
+    if os.path.isdir(hal_src_dir):
+        if GetDepend(['BSP_USING_GPIO']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_gpio.c'):
+                src += [hal_src_dir + '/gd32vf103_gpio.c']
+        if GetDepend(['BSP_USING_UART']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_usart.c'):
+                src += [hal_src_dir + '/gd32vf103_usart.c']
+        if GetDepend(['BSP_USING_SPI']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_spi.c'):
+                src += [hal_src_dir + '/gd32vf103_spi.c']
+        if GetDepend(['BSP_USING_I2C']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_i2c.c'):
+                src += [hal_src_dir + '/gd32vf103_i2c.c']
+        if GetDepend(['BSP_USING_ADC']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_adc.c'):
+                src += [hal_src_dir + '/gd32vf103_adc.c']
+        if GetDepend(['BSP_USING_PWM']) or GetDepend(['BSP_USING_TIMER']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_timer.c'):
+                src += [hal_src_dir + '/gd32vf103_timer.c']
+        if GetDepend(['BSP_USING_CAN']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_can.c'):
+                src += [hal_src_dir + '/gd32vf103_can.c']
+        if GetDepend(['BSP_USING_DAC']):
+            if os.path.isfile(hal_src_dir + '/gd32vf103_dac.c'):
+                src += [hal_src_dir + '/gd32vf103_dac.c']
+        # ECLIC（RISC-V 中断控制器）— 需要单独链接
+        if os.path.isfile(hal_src_dir + '/gd32vf103_eclic.c'):
+            src += [hal_src_dir + '/gd32vf103_eclic.c']
+
+    # 我们的芯片驱动适配层
+    if GetDepend(['BSP_USING_GPIO']):   src += ['drv/drv_gpio.c']
+    if GetDepend(['BSP_USING_UART']):   src += ['drv/drv_uart.c']
+    if GetDepend(['BSP_USING_SPI']):    src += ['drv/drv_spi.c']
+    if GetDepend(['BSP_USING_I2C']):    src += ['drv/drv_i2c.c']
+    if GetDepend(['BSP_USING_ADC']):    src += ['drv/drv_adc.c']
+    if GetDepend(['BSP_USING_PWM']):    src += ['drv/drv_pwm.c']
+
+    # 头文件搜索路径
+    path = [
+        cwd + '/hal/Inc',
+        cwd + '/cmsis/Include',
+        ZCC_ROOT + '/soc_chip/soc_perip/include',
+        cwd,                        # gd32vf10x_hal_conf.h
+    ]
+
+group = DefineGroup('gd32vf10x', src,
+                    depend=['SOC_GD32VF10X'],
+                    CPPPATH=path,
+                    CPPDEFINES=CPPDEFINES)
+Return('group')

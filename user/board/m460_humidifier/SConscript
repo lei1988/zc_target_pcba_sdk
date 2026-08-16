@@ -1,0 +1,22 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd = GetCurrentDir()
+src = ['board.c']
+
+if GetDepend(['ZC_PWM_COMP_EN']) or GetDepend(['ZC_FAN_MOTOR_COMP_EN']) or GetDepend(['ZC_GPIO_COMP_EN']) or GetDepend(['ZC_TEMP_COMP_EN']) or GetDepend(['ZC_LED_COMP_EN']) or GetDepend(['ZC_BUTTON_COMP_EN']):
+    src += ['board_app.c', 'board_self_test.c']
+
+CPPPATH = [
+    cwd,
+    ZCC_ROOT + '/soc_chip/soc_perip/include',
+    ZCC_ROOT + '/soc_chip/arm/nuvoton/m460',
+    ZCC_ROOT + '/soc_chip/arm/nuvoton/m460/hal/Inc',
+    ZCC_ROOT + '/soc_chip/arm/nuvoton/m460/cmsis/Include',
+    ZCC_ROOT + '/soc_chip/arm/cmsis_core/CMSIS/Core/Include',
+]
+
+group = DefineGroup('board_m460_humidifier', src, depend=['BOARD_M460_HUMIDIFIER'], CPPPATH=CPPPATH)
+Return('group')

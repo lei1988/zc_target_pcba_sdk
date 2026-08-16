@@ -1,0 +1,16 @@
+INFINEON_SOC_DIR := $(SOC_CHIP_DIR)/arm/infineon
+
+choice
+    prompt "Infineon SOC Chip select"
+    default SOC_PSoC4
+
+    menuconfig SOC_PSoC4
+        bool "PSoC4"
+        help
+            "Select this option to build for PSoC4 devices."
+
+        if SOC_PSoC4
+            source "$(INFINEON_SOC_DIR)/psoc4/Kconfig"
+        endif
+
+endchoice

@@ -1,0 +1,30 @@
+choice
+    prompt "GD32F10x SOC Chip select"
+    default GD32F10X_NOP
+
+    config GD32F10X_NOP
+        bool "GD32F10x_NOP"
+        help
+            "Select this option to build for GD32F10x devices."
+
+    config GD32F10X_MD
+        bool "GD32F10X_MD"
+        help
+            "Select this option to build for GD32F10x medium-density devices."
+
+    config GD32F10X_HD
+        bool "GD32F10X_HD"
+        help
+            "Select this option to build for GD32F10x high-density devices."
+
+    config GD32F10X_XD
+        bool "GD32F10X_XD"
+        help
+            "Select this option to build for GD32F10x extra-density devices."
+
+    config GD32F10X_CL
+        bool "GD32F10X_CL"
+        help
+            "Select this option to build for GD32F10x connectivity-line devices."
+
+endchoice

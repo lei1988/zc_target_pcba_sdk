@@ -1,0 +1,5 @@
+menuconfig BSP_USING_GPIO
+    bool "Enable GPIO Driver"
+    default n
+    help
+        "Select this option to enable GPIO driver support."

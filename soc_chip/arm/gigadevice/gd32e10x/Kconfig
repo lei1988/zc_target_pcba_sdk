@@ -1,0 +1,15 @@
+choice
+    prompt "GD32E10X SOC Chip select"
+    default GD32E10X_NOP
+
+    config GD32E10X_NOP
+        bool "GD32E10X_NOP"
+        help
+            "Select this option to build for GD32E10X devices."
+
+    config GD32E10X
+        bool "GD32E10X"
+        help
+            "Select this option to build for GD32E10X devices."
+
+endchoice

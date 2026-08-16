@@ -25,7 +25,7 @@ def AddOptions():
     AddOption('--project-name',
                 dest = 'project-name',
                 type = 'string',
-                default = "z4_host_app-rtthread_stm32f429zgv6",
+                default = "zc_target_pcba",
                 help = 'set project name')
     AddOption('--cscope',
                 dest = 'cscope',

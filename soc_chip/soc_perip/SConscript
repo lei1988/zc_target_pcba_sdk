@@ -1,0 +1,16 @@
+import os
+from building import *
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+
+# soc_perip 是纯接口层（只有 .h 文件），不编译任何 .c 源文件
+# 外设驱动实现在各芯片的 drv/ 目录下（如 stm32f4xx/drv/drv_gpio.c）
+path = [cwd + '/include']
+
+group = DefineGroup('soc_perip', [],
+                    depend=[''],
+                    CPPPATH=path)
+
+Return('group')

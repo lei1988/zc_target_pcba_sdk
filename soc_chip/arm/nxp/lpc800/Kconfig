@@ -1,0 +1,70 @@
+choice
+    prompt "LPC800 SOC Chip select"
+    default SOC_LPC865
+
+    config SOC_LPC802
+        bool "LPC802"
+        help
+            "Select this option to build for LPC802 devices (Cortex-M0+)."
+
+    config SOC_LPC804
+        bool "LPC804"
+        help
+            "Select this option to build for LPC804 devices (Cortex-M0+)."
+
+    config SOC_LPC810
+        bool "LPC810"
+        help
+            "Select this option to build for LPC810 devices (Cortex-M0+)."
+
+    config SOC_LPC811
+        bool "LPC811"
+        help
+            "Select this option to build for LPC811 devices (Cortex-M0+)."
+
+    config SOC_LPC812
+        bool "LPC812"
+        help
+            "Select this option to build for LPC812 devices (Cortex-M0+)."
+
+    config SOC_LPC822
+        bool "LPC822"
+        help
+            "Select this option to build for LPC822 devices (Cortex-M0+)."
+
+    config SOC_LPC824
+        bool "LPC824"
+        help
+            "Select this option to build for LPC824 devices (Cortex-M0+)."
+
+    config SOC_LPC832
+        bool "LPC832"
+        help
+            "Select this option to build for LPC832 devices (Cortex-M0+)."
+
+    config SOC_LPC834
+        bool "LPC834"
+        help
+            "Select this option to build for LPC834 devices (Cortex-M0+)."
+
+    config SOC_LPC844
+        bool "LPC844"
+        help
+            "Select this option to build for LPC844 devices (Cortex-M0+)."
+
+    config SOC_LPC845
+        bool "LPC845"
+        help
+            "Select this option to build for LPC845 devices (Cortex-M0+)."
+
+    config SOC_LPC864
+        bool "LPC864"
+        help
+            "Select this option to build for LPC864 devices (Cortex-M0+)."
+
+    config SOC_LPC865
+        bool "LPC865"
+        help
+            "Select this option to build for LPC865 devices (Cortex-M0+)."
+
+endchoice

@@ -1,0 +1,31 @@
+from building import *
+import os
+
+Import('ZCC_ROOT')
+
+cwd  = GetCurrentDir()
+objs = []
+
+# ESP32 各系列的 drv 子目录
+if GetDepend(['SOC_ESP32']):
+    group = DefineGroup('esp32', 
+        Split('esp32/drv/drv_gpio.c esp32/drv/drv_uart.c esp32/drv/drv_spi.c esp32/drv/drv_i2c.c esp32/drv/drv_adc.c esp32/drv/drv_pwm.c'),
+        depend=['SOC_ESP32'],
+        CPPPATH=[cwd + '/esp32/cmsis/Include', ZCC_ROOT + '/soc_chip/soc_perip/include'])
+    objs += group
+
+if GetDepend(['SOC_ESP32S2']):
+    group = DefineGroup('esp32s2',
+        Split('esp32s2/drv/drv_gpio.c esp32s2/drv/drv_uart.c esp32s2/drv/drv_spi.c esp32s2/drv/drv_i2c.c esp32s2/drv/drv_adc.c esp32s2/drv/drv_pwm.c'),
+        depend=['SOC_ESP32S2'],
+        CPPPATH=[cwd + '/esp32s2/cmsis/Include', ZCC_ROOT + '/soc_chip/soc_perip/include'])
+    objs += group
+
+if GetDepend(['SOC_ESP32S3']):
+    group = DefineGroup('esp32s3',
+        Split('esp32s3/drv/drv_gpio.c esp32s3/drv/drv_uart.c esp32s3/drv/drv_spi.c esp32s3/drv/drv_i2c.c esp32s3/drv/drv_adc.c esp32s3/drv/drv_pwm.c'),
+        depend=['SOC_ESP32S3'],
+        CPPPATH=[cwd + '/esp32s3/cmsis/Include', ZCC_ROOT + '/soc_chip/soc_perip/include'])
+    objs += group
+
+Return('objs')

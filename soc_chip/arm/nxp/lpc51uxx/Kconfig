@@ -1,0 +1,12 @@
+choice
+    prompt "LPC51Uxx SOC Chip select"
+    default LPC51UXX_NOP
+    config LPC51UXX_NOP
+        bool "LPC51Uxx_NOP"
+    config SOC_LPC51U68
+        bool "LPC51U68"
+endchoice
+if SOC_LPC51U68
+    config SOC_LPC51UXX
+        bool; default y
+endif

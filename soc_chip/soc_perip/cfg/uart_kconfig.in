@@ -1,0 +1,295 @@
+
+menuconfig BSP_USING_UART
+    bool "Enable UART Driver"
+    default n
+    help
+        "Select this option to enable UART driver support."
+    
+    if BSP_USING_UART
+        menuconfig BSP_USING_UART0
+            bool "Enable UART0"
+            default n
+            help
+                "Select this option to enable UART0 support."
+            
+            if BSP_USING_UART0
+                config BSP_USING_UART0_BAUDRATE
+                    int "UART0 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART0 communication."
+
+                config BSP_USING_UART0_TX_DMA
+                    bool "Enable UART0 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART0 TX DMA support."
+                
+                config BSP_USING_UART0_RX_DMA
+                    bool "Enable UART0 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART0 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART1
+            bool "Enable UART1"
+            default n
+            help
+                "Select this option to enable UART1 support."
+            
+            if BSP_USING_UART1
+                config BSP_USING_UART1_BAUDRATE
+                    int "UART1 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART1 communication."
+
+                config BSP_USING_UART1_TX_DMA
+                    bool "Enable UART1 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART1 TX DMA support."
+                
+                config BSP_USING_UART1_RX_DMA
+                    bool "Enable UART1 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART1 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART2
+            bool "Enable UART2"
+            default n
+            help
+                "Select this option to enable UART2 support."
+            
+            if BSP_USING_UART2
+                config BSP_USING_UART2_BAUDRATE
+                    int "UART2 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART2 communication."
+
+                config BSP_USING_UART2_TX_DMA
+                    bool "Enable UART2 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART2 TX DMA support."
+                
+                config BSP_USING_UART2_RX_DMA
+                    bool "Enable UART2 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART2 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART3
+            bool "Enable UART3"
+            default n
+            help
+                "Select this option to enable UART3 support."
+
+            if BSP_USING_UART3
+                config BSP_USING_UART3_BAUDRATE
+                    int "UART3 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART3 communication."
+
+                config BSP_USING_UART3_TX_DMA
+                    bool "Enable UART3 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART3 TX DMA support."
+                
+                config BSP_USING_UART3_RX_DMA
+                    bool "Enable UART3 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART3 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART4
+            bool "Enable UART4"
+            default n
+            help
+                "Select this option to enable UART4 support."
+            
+            if BSP_USING_UART4
+                config BSP_USING_UART4_BAUDRATE
+                    int "UART4 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART4 communication."
+
+                config BSP_USING_UART4_TX_DMA
+                    bool "Enable UART4 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART4 TX DMA support."
+                
+                config BSP_USING_UART4_RX_DMA
+                    bool "Enable UART4 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART4 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART5
+            bool "Enable UART5"
+            default n
+            help
+                "Select this option to enable UART5 support."
+            
+            if BSP_USING_UART5
+                config BSP_USING_UART5_BAUDRATE
+                    int "UART5 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART5 communication."
+
+                config BSP_USING_UART5_TX_DMA
+                    bool "Enable UART5 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART5 TX DMA support."
+                
+                config BSP_USING_UART5_RX_DMA
+                    bool "Enable UART5 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART5 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART6
+            bool "Enable UART6"
+            default n
+            help
+                "Select this option to enable UART6 support."
+            
+            if BSP_USING_UART6
+                config BSP_USING_UART6_BAUDRATE
+                    int "UART6 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART6 communication."
+
+                config BSP_USING_UART6_TX_DMA
+                    bool "Enable UART6 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART6 TX DMA support."
+                
+                config BSP_USING_UART6_RX_DMA
+                    bool "Enable UART6 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART6 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART7
+            bool "Enable UART7"
+            default n
+            help
+                "Select this option to enable UART7 support."
+            
+            if BSP_USING_UART7
+                config BSP_USING_UART7_BAUDRATE
+                    int "UART7 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART7 communication."
+
+                config BSP_USING_UART7_TX_DMA
+                    bool "Enable UART7 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART7 TX DMA support."
+                
+                config BSP_USING_UART7_RX_DMA
+                    bool "Enable UART7 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART7 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART8
+            bool "Enable UART8"
+            default n
+            help
+                "Select this option to enable UART8 support."
+            
+            if BSP_USING_UART8
+                config BSP_USING_UART8_BAUDRATE
+                    int "UART8 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART8 communication."
+
+                config BSP_USING_UART8_TX_DMA
+                    bool "Enable UART8 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART8 TX DMA support."
+                
+                config BSP_USING_UART8_RX_DMA
+                    bool "Enable UART8 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART8 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART9
+            bool "Enable UART9"
+            default n
+            help
+                "Select this option to enable UART9 support."
+            
+            if BSP_USING_UART9
+                config BSP_USING_UART9_BAUDRATE
+                    int "UART9 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART9 communication."
+
+                config BSP_USING_UART9_TX_DMA
+                    bool "Enable UART9 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART9 TX DMA support."
+                
+                config BSP_USING_UART9_RX_DMA
+                    bool "Enable UART9 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART9 RX DMA support."
+            endif
+
+        menuconfig BSP_USING_UART10
+            bool "Enable UART10"
+            default n
+            help
+                "Select this option to enable UART10 support."
+            
+            if BSP_USING_UART10
+                config BSP_USING_UART10_BAUDRATE
+                    int "UART10 Baud Rate"
+                    default 115200
+                    help
+                        "Set the baud rate for UART10 communication."
+
+                config BSP_USING_UART10_TX_DMA
+                    bool "Enable UART10 TX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART10 TX DMA support."
+                
+                config BSP_USING_UART10_RX_DMA
+                    bool "Enable UART10 RX DMA"
+                    default n
+                    help
+                        "Select this option to enable UART10 RX DMA support."
+            endif
+    endif
+                

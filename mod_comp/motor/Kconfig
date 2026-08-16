@@ -1,0 +1,56 @@
+menuconfig ZC_MOTOR_CLASS_EN
+    bool "Enable 电机 class"
+    default n
+    help
+      "电机 类外设测试组件"
+
+if ZC_MOTOR_CLASS_EN
+config ZC_BH_MOTOR_COMP_EN
+    bool "Enable 有刷电机 (zc_bh_motor_comp)"
+    default n
+    help
+      "有刷电机，接口：PWM"
+
+config ZC_BL_MOTOR_COMP_EN
+    bool "Enable 无刷电机(FOC) (zc_bl_motor_comp)"
+    default n
+    help
+      "无刷电机(FOC)，接口：PWM"
+
+config ZC_FAN_MOTOR_COMP_EN
+    bool "Enable 风扇电机 (zc_fan_motor_comp)"
+    default n
+    help
+      "风扇电机，接口：PWM"
+
+config ZC_WATER_MOTOR_COMP_EN
+    bool "Enable 水泵电机 (zc_water_motor_comp)"
+    default n
+    help
+      "水泵电机，接口：PWM"
+
+config ZC_HAPTIC_COMP_EN
+    bool "Enable 振动/线性马达 (zc_haptic_comp)"
+    default n
+    help
+      "振动/线性马达，接口：PWM"
+
+config ZC_STEPPER_COMP_EN
+    bool "Enable 步进电机 (zc_stepper_comp)"
+    default n
+    help
+      "步进电机，接口：PWM"
+
+config ZC_SERVO_COMP_EN
+    bool "Enable 舵机 (zc_servo_comp)"
+    default n
+    help
+      "舵机，接口：PWM"
+
+config ZC_ESC_COMP_EN
+    bool "Enable 电子调速器 (zc_esc_comp)"
+    default n
+    help
+      "电子调速器，接口：PWM"
+
+endif

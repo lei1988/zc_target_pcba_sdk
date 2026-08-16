@@ -1,0 +1,5 @@
+XTENSA_ARCH_DIR := $(SOC_CHIP_DIR)/xtensa
+
+menu "Xtensa Arch Select"
+    osource "$(XTENSA_ARCH_DIR)/espressif/Kconfig"
+endmenu

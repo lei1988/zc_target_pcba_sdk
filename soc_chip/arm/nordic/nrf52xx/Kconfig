@@ -1,0 +1,33 @@
+choice
+    prompt "nRF52xx SOC Chip select"
+    default NRF52XX_NOP
+
+    config NRF52XX_NOP
+        bool "nRF52xx_NOP"
+        help
+            "Select this option to build for nRF52xx devices."
+
+    config SOC_NRF52810
+        bool "nRF52810"
+        help
+            "Select this option to build for nRF52810 devices."
+
+    config SOC_NRF52832
+        bool "nRF52832"
+        help
+            "Select this option to build for nRF52832 devices."
+
+    config SOC_NRF52840
+        bool "nRF52840"
+        help
+            "Select this option to build for nRF52840 devices."
+
+endchoice
+
+if SOC_NRF52810 || SOC_NRF52832 || SOC_NRF52840
+    config SOC_NRF52XX
+        bool
+        default y
+        help
+            "Common config for all nRF52xx devices."
+endif

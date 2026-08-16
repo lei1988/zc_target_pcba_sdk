@@ -1,0 +1,162 @@
+
+ST_SOC_DIR := $(SOC_CHIP_DIR)/arm/st
+
+# menu "ST SOC Chip select"
+#     osource "$(ST_SOC_DIR)/stm32f1xx/Kconfig"
+#     osource "$(ST_SOC_DIR)/stm32f4xx/Kconfig"
+#     osource "$(ST_SOC_DIR)/stm32h7xx/Kconfig"
+#     osource "$(ST_SOC_DIR)/stm32mpxx/Kconfig"
+# endmenu
+
+
+choice
+    prompt "ST SOC Chip select"
+    default SOC_STM32F1XX
+
+    menuconfig SOC_STM8LXX
+        bool "STM8LXX"
+        help
+            "Select this option to build for STM8LXX devices."
+
+        if SOC_STM8LXX
+            source "$(ST_SOC_DIR)/stm8lxx/Kconfig"
+        endif
+
+    menuconfig SOC_STM8SXX
+        bool "STM8SXX"
+        help
+            "Select this option to build for STM8SXX devices."
+
+        if SOC_STM8SXX
+            source "$(ST_SOC_DIR)/stm8sxx/Kconfig"
+        endif
+
+    menuconfig SOC_STM8AFXX
+        bool "STM8AFXX"
+        help
+            "Select this option to build for STM8AFXX devices."
+
+        if SOC_STM8AFXX
+            source "$(ST_SOC_DIR)/stm8afxx/Kconfig"
+        endif
+
+    menuconfig SOC_STM8ALXX
+        bool "STM8ALXX"
+        help
+            "Select this option to build for STM8ALXX devices."
+
+        if SOC_STM8ALXX
+            source "$(ST_SOC_DIR)/stm8alxx/Kconfig"
+        endif
+
+    menuconfig SOC_STM32F1XX
+        bool "STM32F1xx"
+        help
+            "Select this option to build for STM32F1xx devices."
+    
+        if SOC_STM32F1XX
+            source "$(ST_SOC_DIR)/stm32f1xx/Kconfig"
+        endif
+
+    menuconfig SOC_STM32F2XX
+        bool "STM32F2xx"
+        help
+            "Select this option to build for STM32F2xx devices."
+
+        if SOC_STM32F2XX
+            source "$(ST_SOC_DIR)/stm32f2xx/Kconfig"
+        endif
+
+    menuconfig SOC_STM32F3XX
+        bool "STM32F3xx"
+        help
+            "Select this option to build for STM32F3xx devices."
+
+        if SOC_STM32F3XX
+            source "$(ST_SOC_DIR)/stm32f3xx/Kconfig"
+        endif
+
+    menuconfig SOC_STM32F4XX
+        bool "STM32F4xx"
+        help
+            "Select this option to build for STM32F4xx devices."
+
+        if SOC_STM32F4XX
+            source "$(ST_SOC_DIR)/stm32f4xx/Kconfig"
+        endif
+
+    menuconfig SOC_STM32F7XX
+        bool "STM32F7xx"
+        help
+            "Select this option to build for STM32F7xx devices."
+
+        if SOC_STM32F7XX
+            source "$(ST_SOC_DIR)/stm32f7xx/Kconfig"
+        endif
+
+    menuconfig SOC_STM32HXXX
+        bool "STM32HXXX"
+        help
+            "Select this option to build for STM32HXXX devices."
+
+        if SOC_STM32HXXX
+            source "$(ST_SOC_DIR)/stm32hxxx/Kconfig"
+        endif
+
+endchoice
+
+menu "On-chip Peripheral Drivers"
+
+    config BSP_USING_GPIO
+        bool "Enable GPIO driver"
+        default y
+
+    config BSP_USING_UART
+        bool "Enable UART driver"
+        default y
+
+    config BSP_USING_SPI
+        bool "Enable SPI driver"
+        default n
+
+    config BSP_USING_I2C
+        bool "Enable I2C driver"
+        default n
+
+    config BSP_USING_ADC
+        bool "Enable ADC driver"
+        default n
+
+    config BSP_USING_PWM
+        bool "Enable PWM driver"
+        default n
+
+    config BSP_USING_TIMER
+        bool "Enable TIMER driver"
+        default n
+
+    config BSP_USING_CAN
+        bool "Enable CAN driver"
+        default n
+
+    config BSP_USING_DAC
+        bool "Enable DAC driver"
+        default n
+
+    config BSP_USING_I2S
+        bool "Enable I2S driver"
+        default n
+
+    config BSP_USING_LCD
+        bool "Enable LCD driver"
+        default n
+
+    config BSP_USING_SDIO
+        bool "Enable SDIO driver"
+        default n
+
+    config BSP_USING_USB
+        bool "Enable USB driver"
+        default n
+
+endmenu

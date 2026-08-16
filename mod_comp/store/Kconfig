@@ -1,0 +1,44 @@
+menuconfig ZC_STORE_CLASS_EN
+    bool "Enable 存储 class"
+    default n
+    help
+      "存储 类外设测试组件"
+
+if ZC_STORE_CLASS_EN
+config ZC_EEPROM_COMP_EN
+    bool "Enable EEPROM (zc_eeprom_comp)"
+    default n
+    help
+      "EEPROM，接口：I2C"
+
+config ZC_EMMC_COMP_EN
+    bool "Enable eMMC (zc_emmc_comp)"
+    default n
+    help
+      "eMMC，接口：SDIO"
+
+config ZC_NAND_FLASH_COMP_EN
+    bool "Enable NAND Flash (zc_nand_flash_comp)"
+    default n
+    help
+      "NAND Flash，接口：ONFI"
+
+config ZC_NOR_FLASH_COMP_EN
+    bool "Enable NOR Flash (zc_nor_flash_comp)"
+    default n
+    help
+      "NOR Flash，接口：SPI"
+
+config ZC_SD_CARD_COMP_EN
+    bool "Enable SD卡 (zc_sd_card_comp)"
+    default n
+    help
+      "SD卡，接口：SDIO"
+
+config ZC_SOC_FLASH_COMP_EN
+    bool "Enable 片内Flash (zc_soc_flash_comp)"
+    default n
+    help
+      "片内Flash，接口：内部"
+
+endif

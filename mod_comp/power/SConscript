@@ -1,0 +1,13 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+src = []
+if GetDepend(['ZC_BATTERY_COMP_EN']):   src += ['zc_battery_comp.c']
+if GetDepend(['ZC_WIRELESS_CHARGE_COMP_EN']):   src += ['zc_wireless_charge_comp.c']
+if GetDepend(['ZC_METER_COMP_EN']):   src += ['zc_meter_comp.c']
+if GetDepend(['ZC_INVERTER_COMP_EN']):   src += ['zc_inverter_comp.c']
+if GetDepend(['ZC_USBPD_COMP_EN']):   src += ['zc_usbpd_comp.c']
+
+group = DefineGroup('mod_power', src, depend=['ZC_POWER_CLASS_EN'], CPPPATH=[cwd])
+Return('group')

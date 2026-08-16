@@ -1,0 +1,104 @@
+menuconfig ZC_SOC_PERIPHERAL_CLASS_EN
+    bool "Enable SOC外设 class"
+    default n
+    help
+      "SOC外设 类外设测试组件"
+
+if ZC_SOC_PERIPHERAL_CLASS_EN
+config ZC_GPIO_COMP_EN
+    bool "Enable GPIO (zc_gpio_comp)"
+    default n
+    help
+      "GPIO，接口：GPIO"
+
+config ZC_ADC_COMP_EN
+    bool "Enable ADC (zc_adc_comp)"
+    default n
+    help
+      "ADC，接口：ADC"
+
+config ZC_DAC_COMP_EN
+    bool "Enable DAC (zc_dac_comp)"
+    default n
+    help
+      "DAC，接口：DAC"
+
+config ZC_PWM_COMP_EN
+    bool "Enable PWM (zc_pwm_comp)"
+    default n
+    help
+      "PWM，接口：PWM"
+
+config ZC_I2C_COMP_EN
+    bool "Enable I2C (zc_i2c_comp)"
+    default n
+    help
+      "I2C，接口：I2C"
+
+config ZC_SPI_COMP_EN
+    bool "Enable SPI (zc_spi_comp)"
+    default n
+    help
+      "SPI，接口：SPI"
+
+config ZC_UART_COMP_EN
+    bool "Enable UART (zc_uart_comp)"
+    default n
+    help
+      "UART，接口：UART"
+
+config ZC_I2S_COMP_EN
+    bool "Enable I2S (zc_i2s_comp)"
+    default n
+    help
+      "I2S，接口：I2S"
+
+config ZC_CAN_COMP_EN
+    bool "Enable CAN (zc_can_comp)"
+    default n
+    help
+      "CAN，接口：CAN"
+
+config ZC_USB_COMP_EN
+    bool "Enable USB (zc_usb_comp)"
+    default n
+    help
+      "USB，接口：USB"
+
+config ZC_SDIO_COMP_EN
+    bool "Enable SDIO (zc_sdio_comp)"
+    default n
+    help
+      "SDIO，接口：SDIO"
+
+config ZC_DCMI_COMP_EN
+    bool "Enable DCMI (zc_dcmi_comp)"
+    default n
+    help
+      "DCMI，接口：DCMI"
+
+config ZC_LCD_COMP_EN
+    bool "Enable LCD控制器 (zc_lcd_comp)"
+    default n
+    help
+      "LCD控制器，接口：LCD"
+
+config ZC_ETH_COMP_EN
+    bool "Enable 以太网MAC (zc_eth_comp)"
+    default n
+    help
+      "以太网MAC，接口：ETH"
+
+config ZC_HDMI_COMP_EN
+    bool "Enable HDMI/DP (zc_hdmi_comp)"
+    default n
+    help
+      "HDMI/DP，接口：HDMI"
+
+config ZC_RS485_COMP_EN
+    bool "Enable RS485 (zc_rs485_comp)"
+    default n
+    help
+      "RS485，接口：UART"
+
+endif

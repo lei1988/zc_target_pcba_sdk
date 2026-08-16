@@ -1,0 +1,31 @@
+# Infineon PSoC4 series chip selection
+# Ref: https://github.com/Infineon/psoc4pdl
+
+choice
+    prompt "PSoC4 SOC Chip select"
+    default PSoC4_NOP
+
+    config PSoC4_NOP
+        bool "PSoC4_NOP"
+
+    config SOC_PSoC4100
+        bool "PSoC4100"
+        help
+            Select this option to build for PSoC4100 series (Cortex-M0+).
+
+    config SOC_PSoC4200
+        bool "PSoC4200"
+        help
+            Select this option to build for PSoC4200 series (Cortex-M0+).
+
+    config SOC_PSoC4500
+        bool "PSoC4500"
+        help
+            Select this option to build for PSoC4500 series (Cortex-M0+).
+endchoice
+
+if SOC_PSoC4100 || SOC_PSoC4200 || SOC_PSoC4500
+    config SOC_PSoC4
+        bool
+        default y
+endif

@@ -1,0 +1,98 @@
+menuconfig ZC_SENSOR_CLASS_EN
+    bool "Enable 传感器 class"
+    default n
+    help
+      "传感器 类外设测试组件"
+
+if ZC_SENSOR_CLASS_EN
+config ZC_3D_TOF_COMP_EN
+    bool "Enable 3D ToF (zc_3d_tof_comp)"
+    default n
+    help
+      "3D ToF，接口：I2C"
+
+config ZC_TOF_COMP_EN
+    bool "Enable ToF测距 (zc_tof_comp)"
+    default n
+    help
+      "ToF测距，接口：I2C"
+
+config ZC_PIR_COMP_EN
+    bool "Enable PIR人体红外 (zc_pir_comp)"
+    default n
+    help
+      "PIR人体红外，接口：GPIO"
+
+config ZC_RADAR_COMP_EN
+    bool "Enable 毫米波雷达 (zc_radar_comp)"
+    default n
+    help
+      "毫米波雷达，接口：SPI"
+
+config ZC_LIGHT_COMP_EN
+    bool "Enable 环境光传感器 (zc_light_comp)"
+    default n
+    help
+      "环境光传感器，接口：I2C"
+
+config ZC_IMU_COMP_EN
+    bool "Enable IMU惯性测量单元 (zc_imu_comp)"
+    default n
+    help
+      "IMU惯性测量单元，接口：I2C"
+
+config ZC_PPG_COMP_EN
+    bool "Enable 心率/血氧PPG (zc_ppg_comp)"
+    default n
+    help
+      "心率/血氧PPG，接口：I2C"
+
+config ZC_TEMP_COMP_EN
+    bool "Enable 温湿度传感器 (zc_temp_comp)"
+    default n
+    help
+      "温湿度传感器，接口：ADC"
+
+config ZC_ECG_COMP_EN
+    bool "Enable 心电ECG (zc_ecg_comp)"
+    default n
+    help
+      "心电ECG，接口：I2C"
+
+config ZC_BAROMETER_COMP_EN
+    bool "Enable 气压计 (zc_barometer_comp)"
+    default n
+    help
+      "气压计，接口：I2C"
+
+config ZC_PROXIMITY_COMP_EN
+    bool "Enable 接近传感器 (zc_proximity_comp)"
+    default n
+    help
+      "接近传感器，接口：I2C"
+
+config ZC_HALL_COMP_EN
+    bool "Enable 霍尔传感器 (zc_hall_comp)"
+    default n
+    help
+      "霍尔传感器，接口：GPIO"
+
+config ZC_LIDAR_COMP_EN
+    bool "Enable 旋转激光雷达 (zc_lidar_comp)"
+    default n
+    help
+      "旋转激光雷达，接口：UART"
+
+config ZC_AQ_COMP_EN
+    bool "Enable 空气质量传感器 (zc_aq_comp)"
+    default n
+    help
+      "空气质量传感器，接口：UART"
+
+config ZC_TORQUE_COMP_EN
+    bool "Enable 力矩/踏频传感器 (zc_torque_comp)"
+    default n
+    help
+      "力矩/踏频传感器，接口：ADC"
+
+endif

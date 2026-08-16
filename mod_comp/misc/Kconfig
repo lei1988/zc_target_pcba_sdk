@@ -1,0 +1,8 @@
+menuconfig ZC_MISC_CLASS_EN
+    bool "Enable 杂项 class"
+    default n
+    help
+      "杂项 类外设测试组件"
+
+if ZC_MISC_CLASS_EN
+endif
